@@ -1,19 +1,28 @@
-[gd_scene load_steps=4 format=3 uid="uid://ci26himr77ixy"]
+[gd_scene load_steps=5 format=3 uid="uid://ci26himr77ixy"]
 
 [ext_resource type="Script" uid="uid://dtpttv8prm0mi" path="res://scripts/card.gd" id="1_d81rb"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_qoa2q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_38ll4"]
 size = Vector2(338, 489)
 
-[sub_resource type="ImageTexture" id="ImageTexture_qoa2q"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d81rb"]
+size = Vector2(0, 0)
 
-[node name="Card" type="Area2D"]
+[node name="Card" type="Node2D"]
 script = ExtResource("1_d81rb")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_38ll4")
 
 [node name="sprite" type="Sprite2D" parent="."]
 texture = SubResource("ImageTexture_qoa2q")
 
-[connection signal="input_event" from="." to="." method="_on_input_event"]
+[node name="Area2DMouse" type="Area2D" parent="."]
+
+[node name="CollisionShape2DMouse" type="CollisionShape2D" parent="Area2DMouse"]
+shape = SubResource("RectangleShape2D_38ll4")
+
+[node name="Area2DPile" type="Area2D" parent="."]
+
+[node name="CollisionShape2DPile" type="CollisionShape2D" parent="Area2DPile"]
+shape = SubResource("RectangleShape2D_d81rb")
+debug_color = Color(0.840485, 0.00113319, 0.922062, 0.42)

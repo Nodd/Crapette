@@ -1,4 +1,4 @@
-extends Area2D  # We could use KinematicBody2D in the future to have cute animations ?
+extends Node2D  # We could use KinematicBody2D in the future to have cute animations ?
 class_name Card
 
 signal drag_start_signal(card:Card , dragging: bool)
@@ -26,6 +26,13 @@ func to_str() -> String:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_texture()
+	setup_collision_shape()
+	$Area2DMouse.connect("input_event", _on_input_event)
+	$Area2DPile.connect("area_entered", _on_area_entered)
+
+func setup_collision_shape():
+	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
+	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
 
 func set_texture() -> void:
 	var texture_path: String
@@ -81,3 +88,8 @@ func start_dragging_event(event: InputEventMouseButton) -> void:
 func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
+
+func _on_area_entered(area):
+	if not self.dragging or area is not Pile:
+		return
+	print("Intersection detected with Pile", area.name)
