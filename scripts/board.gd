@@ -21,53 +21,30 @@ func _ready():
 func setup_collision_shape():
 	$CollisionShape2D.shape.extents = C.BOARD_SIZE / 2
 
-var pile_scene := preload("res://scenes/pile.tscn")
+var pile_crape_scene := preload("res://scenes/pile_crape.tscn")
+var pile_foundation_scene := preload("res://scenes/pile_foundation.tscn")
+var pile_stock_scene := preload("res://scenes/pile_stock.tscn")
+var pile_tableau_scene := preload("res://scenes/pile_tableau.tscn")
+var pile_waste_scene := preload("res://scenes/pile_waste.tscn")
 var card_scene := preload("res://scenes/card.tscn")
 
 func setup_piles():
-	var pile: Pile
-
 	const signs = [-1, 1]
 	for i in range(C.NB_PLAYERS):
 		var side = signs[i]  # "sign" is alredy defined
 		for j in range(4):
-			var pos_y = (C.CARD_SIZE.y + C.PILE_MARGIN)*(j-1.5)
+			add_pile(pile_foundation_scene, i, j, side)
+			add_pile(pile_tableau_scene, i, j, side)
+		add_pile(pile_stock_scene, i, 0, side)
+		add_pile(pile_waste_scene, i, 1, side)
+		add_pile(pile_crape_scene, i, 2, side)
 
-			# Foundation piles
-			pile = pile_scene.instantiate()
-			pile.pile_type = "foundation"
-			pile.index = Vector2i(i, j)
-			pile.name = "foundation_%d%d" % [i, j]
-			pile.position = Vector2(
-				side*(C.CARD_SIZE.y + C.PILE_MARGIN)*0.5,
-				pos_y)
-			pile.size = Vector2(C.CARD_SIZE.y, C.CARD_SIZE.y)
-			add_child(pile)
-			piles[pile.name] = pile
-
-			# Tableau piles
-			pile = pile_scene.instantiate()
-			pile.pile_type = "tableau"
-			pile.index = Vector2i(i, j)
-			pile.name = "tableau_%d%d" % [i, j]
-			pile.position = Vector2(  # Position of the first card
-				side*(C.PILE_MARGIN*1.5 + C.CARD_SIZE.y + C.CARD_SIZE.x*0.5),
-				pos_y)
-			pile.card_offset = side * C.PILE_OFFSET
-			add_child(pile)
-			piles[pile.name] = pile
-
-		# Player piles
-		for j in range(len(C.PLAYER_PILE_TYPES)):
-			pile = pile_scene.instantiate()
-			pile.pile_type = C.PLAYER_PILE_TYPES[j]
-			pile.index = Vector2i(i, j)
-			pile.name = "player%d_%s" % [i, C.PLAYER_PILE_TYPES[j]]
-			pile.position = Vector2(
-				side*(j-1)*(C.PILE_MARGIN + C.CARD_SIZE.x),
-				side*2.5*(C.CARD_SIZE.y + C.PILE_MARGIN))
-			add_child(pile)
-			piles[pile.name] = pile
+func add_pile(pile_type_scene, i, j, side):
+	var pile = pile_type_scene.instantiate()
+	pile.index = Vector2i(i, j)
+	pile.side = side
+	add_child(pile)
+	piles[pile.name] = pile
 
 func add_all_cards_for_test():
 	var card: Card

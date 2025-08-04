@@ -7,6 +7,7 @@ var cards: Array[Card] = []
 @export var card_offset: float = 0  # Offset between cards
 @export var size: Vector2 = C.CARD_SIZE
 @export var center_position: Vector2 = Vector2(0,0)
+var side: int
 
 func _ready() -> void:
 	setup_collision_shape()
@@ -14,9 +15,7 @@ func _ready() -> void:
 func setup_collision_shape():
 	# We have to recreate a new rectangle instead of reusing the one defined for the class
 	# because piles have different shapes
-	var rectangle_shape = RectangleShape2D.new()
-	rectangle_shape.extents = size / 2
-	$CollisionShape2D.shape = rectangle_shape
+	$CollisionShape2D.shape.extents = size / 2
 
 func add_card(card: Card) -> void:
 	cards.append(card)

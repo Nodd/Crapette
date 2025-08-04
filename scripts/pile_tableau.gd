@@ -1,0 +1,13 @@
+extends Pile
+class_name PileTableau
+
+func _ready():
+	pile_type = "tableau"
+	name = "tableau_%d%d" % [index.x, index.y]
+	position = Vector2(  # Position of the first card
+		side*(C.PILE_MARGIN*1.5 + C.CARD_SIZE.y + C.CARD_SIZE.x*0.5),
+		(C.CARD_SIZE.y + C.PILE_MARGIN)*(index.y-1.5))
+	card_offset = side * C.TABLEAU_PILE_OFFSET
+	# size = Vector2(C.CARD_SIZE.x+(C.NB_RANKS-1)*C.TABLEAU_PILE_OFFSET, C.CARD_SIZE.y)
+
+	super._ready()
