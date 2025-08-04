@@ -5,13 +5,13 @@ const NB_RANKS := 13
 const NB_PLAYERS := 2
 const PLAYER_PILE_TYPES = ["stock", "waste", "crapette"]
 
-const CARD_SIZE := Vector2i(338, 489)
-const CARD_RATIO := float(CARD_SIZE.x) / float(CARD_SIZE.y)
-const DISPLAY_SIZE := Vector2i(1024, 768)
+const CARD_SIZE := Vector2(338, 489)
+const CARD_RATIO := CARD_SIZE.x / CARD_SIZE.y
+# const DISPLAY_SIZE := Vector2i(1024, 768)
 const PILE_MARGIN = 10  # Margin between the piles
 const PILE_OFFSET = CARD_SIZE.x * 0.125  # Offet between cards for tableau piles
 
 const BOARD_SIZE := Vector2(
-	3*PILE_MARGIN + 2*CARD_SIZE.y + 2*CARD_SIZE.x + (NB_RANKS-1)*PILE_OFFSET,
-	5*PILE_MARGIN + 6*CARD_SIZE.y)
-const BOARD_RATIO := float(BOARD_SIZE.x) / float(BOARD_SIZE.y)
+	5*PILE_MARGIN + 2*CARD_SIZE.y + 2*CARD_SIZE.x + (NB_RANKS-1)*PILE_OFFSET,
+	7*PILE_MARGIN + 6*CARD_SIZE.y)
+const BOARD_RATIO := BOARD_SIZE.x / BOARD_SIZE.y

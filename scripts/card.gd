@@ -36,7 +36,12 @@ func set_texture() -> void:
 		texture_path = "res://assets/png/backs/back-blue.png"
 	else:
 		texture_path = "res://assets/png/backs/back-red.png"
-	$sprite.texture = load(texture_path)
+	var texture: CompressedTexture2D = load(texture_path)
+	if texture.get_size() != C.CARD_SIZE:
+		print("Incorrect texture size for {}: ({}, {})".format([
+			texture_path, texture.get_width(), texture.get_height()])
+		)
+	$sprite.texture = texture
 
 func flip() -> void:
 	face_up = not face_up

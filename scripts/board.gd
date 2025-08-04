@@ -10,12 +10,20 @@ func _ready():
 	# There will be other ways to do it when piles are implemented
 	get_viewport().set_physics_object_picking_sort(true)
 
+	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
-	print(C)
 
+	setup_collision_shape()
+	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
-
 	add_all_cards_for_test()
+
+func setup_collision_shape():
+	var collision_shape = $CollisionShape2D
+	var rectangle_shape = RectangleShape2D.new()
+	rectangle_shape.extents = C.BOARD_SIZE / 2  # Ajuste la taille de la forme de collision
+	collision_shape.shape = rectangle_shape
+	collision_shape.position = Vector2(0, 0)
 
 var pile_scene := preload("res://scenes/pile.tscn")
 var card_scene := preload("res://scenes/card.tscn")
@@ -37,6 +45,7 @@ func setup_piles():
 			pile.position = Vector2(
 				side*(C.CARD_SIZE.y + C.PILE_MARGIN)*0.5,
 				pos_y)
+			pile.size = Vector2(C.CARD_SIZE.y, C.CARD_SIZE.y)
 			add_child(pile)
 			piles[pile.name] = pile
 
@@ -48,7 +57,7 @@ func setup_piles():
 			pile.position = Vector2(  # Position of the first card
 				side*(C.PILE_MARGIN*1.5 + C.CARD_SIZE.y + C.CARD_SIZE.x*0.5),
 				pos_y)
-			pile.offset = side * C.PILE_OFFSET
+			pile.card_offset = side * C.PILE_OFFSET
 			add_child(pile)
 			piles[pile.name] = pile
 
@@ -66,25 +75,17 @@ func setup_piles():
 
 func add_all_cards_for_test():
 	var card: Card
-	var pos := Vector2i(0, 0)
-
 	for player in range(C.NB_PLAYERS):
 		for suit in C.Suits.values():
-			pos.x = 0
 			for rank in range(1, C.NB_RANKS + 1):
 				card = card_scene.instantiate()
 				card.player = player
 				card.suit = suit
 				card.rank = rank
 				card.face_up = false
-				add_child(card)
+				piles["foundation_%d%d" % [player, rank %4]].add_card(card)
 
 				card.drag_start_signal.connect(dragslot)
-
-				card.position = pos
-				pos.x += 50
-			pos.y += 100
-		pos.y += 100
 
 ## Input and card movement
 
