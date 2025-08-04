@@ -9,9 +9,9 @@ func _ready():
 	# We absolutely want to manage the card on to first
 	# There will be other ways to do it when piles are implemented
 	get_viewport().set_physics_object_picking_sort(true)
-	
+
 	setup_piles()
-	
+
 	add_all_cards_for_test()
 
 var pile_scene := preload("res://scenes/pile.tscn")
@@ -24,7 +24,7 @@ func setup_piles():
 	for i in range(C.NB_PLAYERS):
 		var side = signs[i]  # "sign" is alredy defined
 		for j in range(4):
-			var pos_y = (C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN)*(j-1.5)
+			var pos_y = (C.CARD_SIZE.y + C.PILE_MARGIN)*(j-1.5)
 
 			# Foundation piles
 			pile = pile_scene.instantiate()
@@ -32,7 +32,7 @@ func setup_piles():
 			pile.index = Vector2i(i, j)
 			pile.name = "foundation_%d%d" % [i, j]
 			pile.position = Vector2(
-				side*(C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN)/2,
+				side*(C.CARD_SIZE.y + C.PILE_MARGIN)*0.5,
 				pos_y)
 			add_child(pile)
 			piles[pile.name] = pile
@@ -42,8 +42,8 @@ func setup_piles():
 			pile.pile_type = "tableau"
 			pile.index = Vector2i(i, j)
 			pile.name = "tableau_%d%d" % [i, j]
-			pile.position = Vector2(
-				side*(C.PILE_MARGIN*1.5 + C.CARD_TEXTURE_SIZE.y + C.CARD_TEXTURE_SIZE.x*0.5 + C.PILE_OFFSET*6),
+			pile.position = Vector2(  # Position of the first card
+				side*(C.PILE_MARGIN*1.5 + C.CARD_SIZE.y + C.CARD_SIZE.x*0.5),
 				pos_y)
 			pile.offset = side * C.PILE_OFFSET
 			add_child(pile)
@@ -56,8 +56,8 @@ func setup_piles():
 			pile.index = Vector2i(i, j)
 			pile.name = "player%d_%s" % [i, C.PLAYER_PILE_TYPES[j]]
 			pile.position = Vector2(
-				side*(j-1)*(C.PILE_MARGIN + C.CARD_TEXTURE_SIZE.x),
-				side*2.5*(C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN))
+				side*(j-1)*(C.PILE_MARGIN + C.CARD_SIZE.x),
+				side*2.5*(C.CARD_SIZE.y + C.PILE_MARGIN))
 			add_child(pile)
 			piles[pile.name] = pile
 
@@ -75,9 +75,9 @@ func add_all_cards_for_test():
 				card.rank = rank
 				card.face_up = false
 				add_child(card)
-				
+
 				card.dragsignal.connect(dragslot)
-				
+
 				card.position = pos
 				pos.x += 50
 			pos.y += 100
