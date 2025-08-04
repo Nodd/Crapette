@@ -21,10 +21,12 @@ func setup_collision_shape():
 func add_card(card: Card) -> void:
 	cards.append(card)
 	add_child(card)
+	card.pile = self
 	update_top_card_position()
 
 func remove_card(card: Card) -> void:
 	cards.erase(card)
+	card.pile = null
 	if card.get_parent() == self:
 		remove_child(card)
 

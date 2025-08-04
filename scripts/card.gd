@@ -1,12 +1,13 @@
 extends Node2D  # We could use KinematicBody2D in the future to have cute animations ?
 class_name Card
 
-signal drag_start_signal(card:Card , dragging: bool)
+signal drag_start_signal(card:Card)
 
 @export var suit := C.Suits.spade
 @export_range(1,13) var rank := 1
 @export_range(0,1) var player := 0
 @export var face_up := true
+var pile: Pile
 
 const RANK_STR := ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	setup_collision_shape()
 	$Area2DMouse.connect("input_event", _on_input_event)
 	$Area2DPile.connect("area_entered", _on_area_entered)
+	$Area2DPile.connect("area_exited", _on_area_exited)
 
 func setup_collision_shape():
 	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
@@ -62,20 +64,17 @@ var grabbed_offset := Vector2(0, 0)
 func _on_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if not face_up:
-			manage_flip_event(event)
+			# TODO: check if the game allows it
+			flip()
 		else:
-			start_dragging_event(event)
+			start_dragging(event)
 
 	# TODO: For mobile devices
 	#elif event is InputEventScreenTouch:
 		#if event.pressed and event.get_index() == 0:
 			#self.position = event.get_position()
 
-func manage_flip_event(event: InputEventMouseButton) -> void:
-	if event.pressed:  # TODO: check if the game allows it
-		flip()
-
-func start_dragging_event(event: InputEventMouseButton) -> void:
+func start_dragging(event: InputEventMouseButton) -> void:
 	grabbed_offset = event.position - position
 	dragging = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
@@ -83,13 +82,33 @@ func start_dragging_event(event: InputEventMouseButton) -> void:
 	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
 	# the card and the card does not receive the event any more.
-	drag_start_signal.emit(self, dragging)
+	drag_start_signal.emit(self)
+
+func stop_dragging():
+	# Finish dragging and drop card
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	dragging = false
+	if pile_entered:
+		pile.remove_card(self)
+		pile_entered.add_card(self)
+	else:
+		# pile.update_top_card_position()
+		pile.update_all_cards_position()
 
 func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
 
+var pile_entered: Pile = null
+
 func _on_area_entered(area):
 	if not self.dragging or area is not Pile:
 		return
 	print("Intersection detected with Pile", area.name)
+	pile_entered = area
+
+func _on_area_exited(area):
+	if not self.dragging or area is not Pile:
+		return
+	print("Intersection stopped with Pile", area.name)
+	pile_entered = null

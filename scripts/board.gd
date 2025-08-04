@@ -87,11 +87,9 @@ func add_all_cards_for_test():
 
 var card_dragging: Card
 
-func dragslot(card: Card, dragging: bool):
+func dragslot(card: Card):
 	"""Record the card being moved."""
-	if not dragging:
-		card_dragging = null
-	elif not card_dragging:  # Don't register card if another one is already registered
+	if not card_dragging:  # Don't register card if another one is already registered
 		card_dragging = card
 
 func _input(event) -> void:
@@ -100,11 +98,12 @@ func _input(event) -> void:
 		# This is needed because if the cursor moves too fast, it moves out of
 		# the card and the card does not receive the event any more.
 		if event is InputEventMouseMotion:
+			# Dragging continues
 			card_dragging.set_dragged_position(event.position)
 
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			card_dragging.dragging = false
+			# Finish dragging and drop card
+			card_dragging.stop_dragging()
 			card_dragging = null
 
 #	elif event is InputEventMouseMotion:
