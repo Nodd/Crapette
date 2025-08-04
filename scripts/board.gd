@@ -19,11 +19,7 @@ func _ready():
 	add_all_cards_for_test()
 
 func setup_collision_shape():
-	var collision_shape = $CollisionShape2D
-	var rectangle_shape = RectangleShape2D.new()
-	rectangle_shape.extents = C.BOARD_SIZE / 2  # Ajuste la taille de la forme de collision
-	collision_shape.shape = rectangle_shape
-	collision_shape.position = Vector2(0, 0)
+	$CollisionShape2D.shape.extents = C.BOARD_SIZE / 2
 
 var pile_scene := preload("res://scenes/pile.tscn")
 var card_scene := preload("res://scenes/card.tscn")
