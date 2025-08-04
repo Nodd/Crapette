@@ -39,7 +39,6 @@ func set_texture() -> void:
 		texture_path = "res://assets/png/backs/back-blue.png"
 	else:
 		texture_path = "res://assets/png/backs/back-red.png"
-	print(texture_path)
 	$sprite.texture = load(texture_path)
 
 func flip() -> void:
@@ -53,7 +52,6 @@ var grabbed_offset := Vector2(0, 0)
 
 func _on_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		print(event)
 		if not face_up:
 			manage_flip_event(event)
 		else:
