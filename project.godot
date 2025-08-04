@@ -19,7 +19,7 @@ config/icon="uid://c7xkldurm138d"
 
 [display]
 
-window/size/viewport_width=2921
+window/size/viewport_width=3004
 window/size/viewport_height=3004
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1

@@ -9,7 +9,7 @@ const CARD_SIZE := Vector2(338, 489)
 const CARD_RATIO := CARD_SIZE.x / CARD_SIZE.y
 # const DISPLAY_SIZE := Vector2i(1024, 768)
 const PILE_MARGIN = 10  # Margin between the piles
-const PILE_OFFSET = CARD_SIZE.x * 0.15  # Offet between cards for tableau piles
+const PILE_OFFSET = 54.16666667  # Offet between cards for tableau piles
 
 const BOARD_SIZE := Vector2(
 	5*PILE_MARGIN + 2*CARD_SIZE.y + 2*(CARD_SIZE.x + (NB_RANKS-1)*PILE_OFFSET),
