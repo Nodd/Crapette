@@ -1,0 +1,85 @@
+extends Area2D  # We could use KinematicBody2D in the future to have cute animations ?
+class_name Card
+
+signal dragsignal(card:Card , dragging: bool)
+
+@export var suit := Constants.Suits.spade
+@export_range(1,13) var rank := 1
+@export_range(0,1) var player := 0
+@export var face_up := true
+
+const filename_rank := ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
+
+func suit_str() -> String:
+	return Constants.Suits.keys()[suit]
+
+func to_str() -> String:
+	return "<Card({rank} {suit} {up} player{player})>".format(
+		{"rank":filename_rank[rank],
+		"suit":suit_str(),
+		"player":player,
+		"up":"up" if face_up else "down"}
+	)
+
+## Card texture
+const texture_width = 338
+const texture_height = 498
+const aspect_ratio = 1.0 * texture_width / texture_height
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	set_texture()
+
+func set_texture() -> void:
+	var texture_path: String
+	if face_up:
+		texture_path = "res://assets/png/cards/{rank}_{suit}.png".format(
+			{"suit":suit_str(), "rank":filename_rank[self.rank]})
+	elif player == 1:
+		texture_path = "res://assets/png/backs/back-blue.png"
+	else:
+		texture_path = "res://assets/png/backs/back-red.png"
+	print(texture_path)
+	$sprite.texture = load(texture_path)
+
+func flip() -> void:
+	face_up = not face_up
+	set_texture()
+
+## Card movement
+
+var dragging := false
+var grabbed_offset := Vector2(0, 0)
+
+func _on_input_event(_viewport, event, _shape_idx) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		print(event)
+		if not face_up:
+			manage_flip_event(event)
+		else:
+			manage_movement_event(event)
+
+	# TODO: For mobile devices
+	#elif event is InputEventScreenTouch:
+		#if event.pressed and event.get_index() == 0:
+			#self.position = event.get_position()
+
+func manage_flip_event(event: InputEventMouseButton) -> void:
+	if event.pressed:  # TODO: check if the game allows it
+		flip()
+
+func manage_movement_event(event: InputEventMouseButton) -> void:
+	if event.pressed:
+		grabbed_offset = event.position - position
+		dragging = true
+		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		dragging = false
+	# The card movement itself is managed at the board level
+	# This is needed because if the cursor moves too fast, it moves out of
+	# the card and the card does not receive the event any more.
+	dragsignal.emit(self, dragging)
+
+func set_dragged_position(new_position: Vector2) -> void:
+	position = new_position - grabbed_offset
