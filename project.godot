@@ -22,6 +22,7 @@ config/icon="uid://c7xkldurm138d"
 window/size/viewport_width=1024
 window/size/viewport_height=768
 window/stretch/mode="canvas_items"
+window/handheld/orientation=1
 
 [editor]
 
