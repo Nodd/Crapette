@@ -10,3 +10,9 @@ func _ready():
 	size = Vector2(C.CARD_SIZE.y, C.CARD_SIZE.y)
 
 	super._ready()
+
+func can_take_card(_card: Card) -> bool:
+	return false
+
+func can_flip_card(_card: Card) -> bool:
+	return false

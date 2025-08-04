@@ -3,7 +3,7 @@ class_name C
 enum Suits {club, diamond, heart, spade}
 const NB_RANKS := 13
 const NB_PLAYERS := 2
-const PLAYER_PILE_TYPES = ["stock", "waste", "crapette"]
+const NB_SUITS := len(C.Suits)
 
 const CARD_SIZE := Vector2(338, 489)
 const CARD_RATIO := CARD_SIZE.x / CARD_SIZE.y

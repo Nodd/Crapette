@@ -1,15 +1,11 @@
 extends Node2D
 
-var piles = {}
+var piles: Dictionary[String, Pile] = {}
 
 ## Initialization
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	# We absolutely want to manage the card on to first
-	# There will be other ways to do it when piles are implemented
-	get_viewport().set_physics_object_picking_sort(true)
-
 	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
 
@@ -29,10 +25,10 @@ var pile_waste_scene := preload("res://scenes/pile_waste.tscn")
 var card_scene := preload("res://scenes/card.tscn")
 
 func setup_piles():
-	const signs = [-1, 1]
+	const signs: Array[int] = [-1, 1]
 	for i in range(C.NB_PLAYERS):
 		var side = signs[i]  # "sign" is alredy defined
-		for j in range(4):
+		for j in range(C.NB_SUITS):
 			add_pile(pile_foundation_scene, i, j, side)
 			add_pile(pile_tableau_scene, i, j, side)
 		add_pile(pile_stock_scene, i, 0, side)
@@ -56,7 +52,7 @@ func add_all_cards_for_test():
 				card.suit = suit
 				card.rank = rank
 				card.face_up = false
-				piles["foundation_%d%d" % [player, rank %4]].add_card(card)
+				piles["player%d_stock" % player].add_card(card)
 
 				card.drag_start_signal.connect(dragslot)
 

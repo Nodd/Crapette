@@ -9,7 +9,7 @@ signal drag_start_signal(card:Card)
 @export var face_up := true
 var pile: Pile
 
-const RANK_STR := ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
+const RANK_STR : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
 func suit_str() -> String:
 	return C.Suits.keys()[suit]
@@ -64,10 +64,11 @@ var grabbed_offset := Vector2(0, 0)
 func _on_input_event(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if not face_up:
-			# TODO: check if the game allows it
-			flip()
+			if pile.can_flip_card(self):
+				flip()
 		else:
-			start_dragging(event)
+			if pile.can_take_card(self):
+				start_dragging(event)
 
 	# TODO: For mobile devices
 	#elif event is InputEventScreenTouch:

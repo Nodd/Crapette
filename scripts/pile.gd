@@ -40,6 +40,11 @@ func update_all_cards_position() -> void:
 func update_top_card_position() -> void:
 	top_card().position = card_position(len(cards)-1)
 
+func can_take_card(card: Card) -> bool:
+	return card.face_up and card == top_card()
+
+func can_flip_card(card: Card) -> bool:
+	return not card.face_up and card == top_card()
 
 #func highlight(active: bool):
 	#$Sprite2D.modulate = Color(1, 1, 1, 0.5) if active else Color(1, 1, 1, 1)
