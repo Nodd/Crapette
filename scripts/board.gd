@@ -10,6 +10,9 @@ func _ready():
 	# There will be other ways to do it when piles are implemented
 	get_viewport().set_physics_object_picking_sort(true)
 
+	print("BOARD_RATIO:", C.BOARD_RATIO)
+	print(C)
+
 	setup_piles()
 
 	add_all_cards_for_test()
@@ -76,7 +79,7 @@ func add_all_cards_for_test():
 				card.face_up = false
 				add_child(card)
 
-				card.dragsignal.connect(dragslot)
+				card.drag_start_signal.connect(dragslot)
 
 				card.position = pos
 				pos.x += 50
@@ -95,11 +98,17 @@ func dragslot(card: Card, dragging: bool):
 		card_dragging = card
 
 func _input(event) -> void:
-	if event is InputEventMouseMotion and card_dragging:
-		# The card movement is managed at the board level
+	if card_dragging:
+		# The card movement and finalization are managed at the board level
 		# This is needed because if the cursor moves too fast, it moves out of
 		# the card and the card does not receive the event any more.
-		card_dragging.set_dragged_position(event.position)
+		if event is InputEventMouseMotion:
+			card_dragging.set_dragged_position(event.position)
+
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			card_dragging.dragging = false
+			card_dragging = null
 
 #	elif event is InputEventMouseMotion:
 #		# TODO : check if correct on mobile device

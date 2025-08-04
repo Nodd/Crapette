@@ -1,7 +1,7 @@
 extends Area2D  # We could use KinematicBody2D in the future to have cute animations ?
 class_name Card
 
-signal dragsignal(card:Card , dragging: bool)
+signal drag_start_signal(card:Card , dragging: bool)
 
 @export var suit := C.Suits.spade
 @export_range(1,13) var rank := 1
@@ -48,11 +48,11 @@ var dragging := false
 var grabbed_offset := Vector2(0, 0)
 
 func _on_input_event(_viewport, event, _shape_idx) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if not face_up:
 			manage_flip_event(event)
 		else:
-			manage_movement_event(event)
+			start_dragging_event(event)
 
 	# TODO: For mobile devices
 	#elif event is InputEventScreenTouch:
@@ -63,18 +63,16 @@ func manage_flip_event(event: InputEventMouseButton) -> void:
 	if event.pressed:  # TODO: check if the game allows it
 		flip()
 
-func manage_movement_event(event: InputEventMouseButton) -> void:
-	if event.pressed:
-		grabbed_offset = event.position - position
-		dragging = true
-		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
-	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		dragging = false
-	# The card movement itself is managed at the board level
+func start_dragging_event(event: InputEventMouseButton) -> void:
+	grabbed_offset = event.position - position
+	dragging = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
+
+	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
 	# the card and the card does not receive the event any more.
-	dragsignal.emit(self, dragging)
+	drag_start_signal.emit(self, dragging)
 
 func set_dragged_position(new_position: Vector2) -> void:
+	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
