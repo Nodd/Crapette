@@ -12,10 +12,11 @@ func _ready() -> void:
 	setup_collision_shape()
 
 func setup_collision_shape():
-	var collision_shape = $CollisionShape2D
+	# We have to recreate a new rectangle instead of reusing the one defined for the class
+	# because piles have different shapes
 	var rectangle_shape = RectangleShape2D.new()
-	rectangle_shape.extents = size / 2  # Ajuste la taille de la forme de collision
-	collision_shape.shape = rectangle_shape
+	rectangle_shape.extents = size / 2
+	$CollisionShape2D.shape = rectangle_shape
 
 func add_card(card: Card) -> void:
 	cards.append(card)
