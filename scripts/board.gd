@@ -10,57 +10,65 @@ func _ready():
 	# There will be other ways to do it when piles are implemented
 	get_viewport().set_physics_object_picking_sort(true)
 	
+	setup_piles()
+	
 	add_all_cards_for_test()
 
 var pile_scene := preload("res://scenes/pile.tscn")
+var card_scene := preload("res://scenes/card.tscn")
 
 func setup_piles():
 	var pile: Pile
 
-	# Foundations (8)
-	for i in range(8):
-		pile = pile_scene.instantiate()
-		pile.pile_type = "foundation"
-		pile.name = "foundation_%d" % i
-		pile.position = Vector2(100 + i * 100, 50)
-		add_child(pile)
-		piles[pile.name] = pile
+	const signs = [-1, 1]
+	for i in range(C.NB_PLAYERS):
+		var side = signs[i]  # "sign" is alredy defined
+		for j in range(4):
+			var pos_y = (C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN)*(j-1.5)
 
-	# Tableaux (8)
-	for i in range(8):
-		pile = pile_scene.instantiate()
-		pile.pile_type = "tableau"
-		pile.name = "tableau_%d" % i
-		pile.position = Vector2(100 + i * 100, 200)
-		add_child(pile)
-		piles[pile.name] = pile
+			# Foundation piles
+			pile = pile_scene.instantiate()
+			pile.pile_type = "foundation"
+			pile.index = Vector2i(i, j)
+			pile.name = "foundation_%d%d" % [i, j]
+			pile.position = Vector2(
+				side*(C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN)/2,
+				pos_y)
+			add_child(pile)
+			piles[pile.name] = pile
 
-	# Player 1 Piles
-	setup_player_piles(1, Vector2(100, 400))
+			# Tableau piles
+			pile = pile_scene.instantiate()
+			pile.pile_type = "tableau"
+			pile.index = Vector2i(i, j)
+			pile.name = "tableau_%d%d" % [i, j]
+			pile.position = Vector2(
+				side*(C.PILE_MARGIN*1.5 + C.CARD_TEXTURE_SIZE.y + C.CARD_TEXTURE_SIZE.x*0.5 + C.PILE_OFFSET*6),
+				pos_y)
+			pile.offset = side * C.PILE_OFFSET
+			add_child(pile)
+			piles[pile.name] = pile
 
-	# Player 2 Piles
-	setup_player_piles(2, Vector2(100, 600))
-
-func setup_player_piles(player_id: int, base_position: Vector2):
-	var pile_types = ["stock", "waste", "crapette"]
-	var pile
-	for i in range(3):
-		pile = pile_scene.instantiate()
-		pile.pile_type = pile_types[i]
-		pile.name = "player%d_%s" % [player_id, pile_types[i]]
-		pile.position = base_position + Vector2(i * 150, 0)
-		add_child(pile)
-		piles[pile.name] = pile
+		# Player piles
+		for j in range(len(C.PLAYER_PILE_TYPES)):
+			pile = pile_scene.instantiate()
+			pile.pile_type = C.PLAYER_PILE_TYPES[j]
+			pile.index = Vector2i(i, j)
+			pile.name = "player%d_%s" % [i, C.PLAYER_PILE_TYPES[j]]
+			pile.position = Vector2(
+				side*(j-1)*(C.PILE_MARGIN + C.CARD_TEXTURE_SIZE.x),
+				side*2.5*(C.CARD_TEXTURE_SIZE.y + C.PILE_MARGIN))
+			add_child(pile)
+			piles[pile.name] = pile
 
 func add_all_cards_for_test():
-	var card_scene := preload("res://scenes/card.tscn")
 	var card: Card
 	var pos := Vector2i(0, 0)
 
-	for player in range(Constants.NB_PLAYERS):
-		for suit in Constants.Suits.values():
+	for player in range(C.NB_PLAYERS):
+		for suit in C.Suits.values():
 			pos.x = 0
-			for rank in range(1, Constants.NB_RANKS + 1):
+			for rank in range(1, C.NB_RANKS + 1):
 				card = card_scene.instantiate()
 				card.player = player
 				card.suit = suit

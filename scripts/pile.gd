@@ -3,6 +3,9 @@ class_name Pile
 
 var cards: Array[Card] = []
 @export var pile_type: String = "foundation"   # "tableau", "stock", "waste", "crapette"
+@export var index: Vector2i
+@export var offset: int = 0  # Offset between cards
+
 
 func add_card(card: Card) -> void:
 	cards.append(card)

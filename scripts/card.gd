@@ -3,28 +3,25 @@ class_name Card
 
 signal dragsignal(card:Card , dragging: bool)
 
-@export var suit := Constants.Suits.spade
+@export var suit := C.Suits.spade
 @export_range(1,13) var rank := 1
 @export_range(0,1) var player := 0
 @export var face_up := true
 
-const filename_rank := ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
+const RANK_STR := ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
 func suit_str() -> String:
-	return Constants.Suits.keys()[suit]
+	return C.Suits.keys()[suit]
 
 func to_str() -> String:
 	return "<Card({rank} {suit} {up} player{player})>".format(
-		{"rank":filename_rank[rank],
+		{"rank":RANK_STR[rank],
 		"suit":suit_str(),
 		"player":player,
 		"up":"up" if face_up else "down"}
 	)
 
 ## Card texture
-const texture_width = 338
-const texture_height = 498
-const aspect_ratio = 1.0 * texture_width / texture_height
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,7 +31,7 @@ func set_texture() -> void:
 	var texture_path: String
 	if face_up:
 		texture_path = "res://assets/png/cards/{rank}_{suit}.png".format(
-			{"suit":suit_str(), "rank":filename_rank[self.rank]})
+			{"suit":suit_str(), "rank":RANK_STR[self.rank]})
 	elif player == 1:
 		texture_path = "res://assets/png/backs/back-blue.png"
 	else:
