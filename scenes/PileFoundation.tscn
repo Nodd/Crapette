@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bcqpl70f1rovf"]
-
-[ext_resource type="Script" uid="uid://8gg1pjxkd3aq" path="res://scripts/pile.gd" id="1_23874"]
-
-[node name="PileFoundation" type="Area2D"]
-script = ExtResource("1_23874")
-metadata/_custom_type_script = "uid://8gg1pjxkd3aq"
