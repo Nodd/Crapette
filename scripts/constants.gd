@@ -1,9 +1,21 @@
 extends Node
 
-enum Suits {club, diamond, heart, spade}
+enum Suit {club, diamond, spade, heart}
+const NB_SUITS := len(Suit)
+func suit_str(suit: Suit) -> String:
+	return Suit.keys()[suit]
+func same_suit_color(suit: Suit, other: Suit) -> bool:
+	match suit:
+		Suit.club, Suit.spade:
+			return other==Suit.club or other==Suit.spade
+		Suit.diamond, Suit.heart:
+			return other==Suit.diamond or other==Suit.heart
+		_:
+			push_error("Unknown suit ", suit)
+			return false
+
 const NB_RANKS := 13
 const NB_PLAYERS := 2
-const NB_SUITS := len(C.Suits)
 
 const CARD_SIZE := Vector2(338, 489)
 const CARD_RATIO := CARD_SIZE.x / CARD_SIZE.y
@@ -11,7 +23,6 @@ const CARD_RATIO := CARD_SIZE.x / CARD_SIZE.y
 const PILE_MARGIN = 10  # Margin between the piles
 const TABLEAU_PILE_OFFSET = 54.16666667  # Offet between cards for tableau piles
 const PLAYER_PILE_OFFSET = 3  # Offet between cards for player piles, to indicate pile height
-
 const BOARD_SIZE := Vector2(
 	5*PILE_MARGIN + 2*CARD_SIZE.y + 2*(CARD_SIZE.x + (NB_RANKS-1)*TABLEAU_PILE_OFFSET),
 	7*PILE_MARGIN + 6*CARD_SIZE.y)

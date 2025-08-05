@@ -3,7 +3,7 @@ class_name Card
 
 signal drag_start_signal(card:Card)
 
-@export var suit := C.Suits.spade
+@export var suit: C.Suit = C.Suit.spade
 @export_range(1,13) var rank := 1
 @export_range(0,1) var player := 0
 @export var face_up := true
@@ -11,16 +11,19 @@ var pile: Pile
 
 const RANK_STR : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
-func suit_str() -> String:
-	return C.Suits.keys()[suit]
-
 func to_str() -> String:
 	return "<Card({rank} {suit} {up} player{player})>".format(
 		{"rank":RANK_STR[rank],
-		"suit":suit_str(),
+		"suit":str(suit),
 		"player":player,
 		"up":"up" if face_up else "down"}
 	)
+
+func is_same_suit_above_or_below(other: Card):
+	return self.suit == other.suit and (self.rank == other.rank-1 or self.rank == other.rank+1)
+
+func is_other_color_below(other: Card):
+	return self.suit == other.suit and (self.rank == other.rank-1)
 
 ## Card texture
 
@@ -40,7 +43,7 @@ func set_texture() -> void:
 	var texture_path: String
 	if face_up:
 		texture_path = "res://assets/png/cards/{rank}_{suit}.png".format(
-			{"suit":suit_str(), "rank":RANK_STR[self.rank]})
+			{"suit":C.suit_str(suit), "rank":RANK_STR[self.rank]})
 	elif player == 1:
 		texture_path = "res://assets/png/backs/back-blue.png"
 	else:
@@ -89,7 +92,7 @@ func stop_dragging():
 	# Finish dragging and drop card
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	dragging = false
-	if pile_entered:
+	if pile_entered and pile_entered.can_drop_card(self):
 		pile.remove_card(self)
 		pile_entered.add_card(self)
 	else:
@@ -105,11 +108,9 @@ var pile_entered: Pile = null
 func _on_area_entered(area):
 	if not self.dragging or area is not Pile:
 		return
-	print("Intersection detected with Pile", area.name)
 	pile_entered = area
 
 func _on_area_exited(area):
 	if not self.dragging or area is not Pile:
 		return
-	print("Intersection stopped with Pile", area.name)
 	pile_entered = null

@@ -6,10 +6,5 @@ func _ready():
 
 	super._ready()
 
-func can_take_card(card: Card) -> bool:
-	# TODO: test if correct player
-	return super.can_take_card(card)
-
-func can_flip_card(card: Card) -> bool:
-	# TODO: test if correct player
-	return super.can_flip_card(card)
+func can_drop_card(_card: Card) -> bool:
+	return false

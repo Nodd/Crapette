@@ -27,6 +27,9 @@ func remove_card(card: Card) -> void:
 	if card.get_parent() == self:
 		remove_child(card)
 
+func is_empty() -> bool:
+	return len(cards) == 0
+
 func top_card() -> Card:
 	return cards.back() if cards.size() > 0 else null
 
@@ -41,10 +44,14 @@ func update_top_card_position() -> void:
 	top_card().position = card_position(len(cards)-1)
 
 func can_take_card(card: Card) -> bool:
-	return card.face_up and card == top_card()
+	return not is_empty() and card.face_up and card == top_card()
 
 func can_flip_card(card: Card) -> bool:
-	return not card.face_up and card == top_card()
+	return not is_empty() and not card.face_up and card == top_card()
+
+func can_drop_card(_card: Card) -> bool:
+	push_error("'can_drop_card' method has to be reimplemented")
+	return false
 
 #func highlight(active: bool):
 	#$Sprite2D.modulate = Color(1, 1, 1, 0.5) if active else Color(1, 1, 1, 1)

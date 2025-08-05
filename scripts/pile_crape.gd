@@ -7,9 +7,19 @@ func _ready():
 	super._ready()
 
 func can_take_card(card: Card) -> bool:
-	# TODO: test if correct player
+	if player != GameState.current_player:
+		return false
 	return super.can_take_card(card)
 
 func can_flip_card(card: Card) -> bool:
-	# TODO: test if correct player
+	if player != GameState.current_player:
+		return false
 	return super.can_flip_card(card)
+
+func can_drop_card(card: Card) -> bool:
+	return (
+		player != GameState.current_player
+		and not is_empty()
+		and top_card().face_up
+		and card.is_same_suit_above_or_below(top_card())
+	)

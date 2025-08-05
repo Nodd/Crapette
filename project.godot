@@ -13,7 +13,6 @@ config_version=5
 config/name="Crapette"
 run/main_scene="res://scenes/board.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
-boot_splash/fullsize=false
 boot_splash/image="uid://bie64gcwt3r2x"
 config/icon="uid://c7xkldurm138d"
 
@@ -26,6 +25,7 @@ GameState="*res://scripts/game_state.gd"
 
 window/size/viewport_width=3004
 window/size/viewport_height=3004
+window/size/initial_screen=1
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
 

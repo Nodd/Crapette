@@ -10,3 +10,5 @@ metadata/_custom_type_script = "uid://8gg1pjxkd3aq"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_gjs26")
+
+[node name="icon" type="Sprite2D" parent="."]

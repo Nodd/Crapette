@@ -45,8 +45,8 @@ func add_pile(pile_type_scene, i, j, side):
 func add_all_cards_for_test():
 	var card: Card
 	for player in range(C.NB_PLAYERS):
-		for suit in C.Suits.values():
-			for rank in range(1, C.NB_RANKS + 1):
+		for suit in C.Suit.values():
+			for rank in range(C.NB_RANKS, 0, -1):
 				card = card_scene.instantiate()
 				card.player = player
 				card.suit = suit

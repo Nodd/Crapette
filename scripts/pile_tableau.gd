@@ -19,3 +19,6 @@ func setup_collision_shape():
 	$CollisionShape2D.position = Vector2(
 		0.5*side*(C.NB_RANKS-1)*C.TABLEAU_PILE_OFFSET,
 		0)
+
+func can_drop_card(card: Card) -> bool:
+	return is_empty() or card.is_other_color_below(top_card())
