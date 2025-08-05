@@ -105,5 +105,3 @@ func stop_dragging():
 func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
-
-var pile_entered: BasePile = null
