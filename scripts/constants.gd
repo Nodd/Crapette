@@ -1,4 +1,4 @@
-class_name C
+extends Node
 
 enum Suits {club, diamond, heart, spade}
 const NB_RANKS := 13

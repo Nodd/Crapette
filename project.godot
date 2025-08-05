@@ -17,6 +17,11 @@ boot_splash/fullsize=false
 boot_splash/image="uid://bie64gcwt3r2x"
 config/icon="uid://c7xkldurm138d"
 
+[autoload]
+
+C="*res://scripts/constants.gd"
+GameState="*res://scripts/game_state.gd"
+
 [display]
 
 window/size/viewport_width=3004
