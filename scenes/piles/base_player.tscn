@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjbqes8ic31ki"]
+
+[ext_resource type="Script" uid="uid://3rffnbjccjxi" path="res://scripts/piles/base_player.gd" id="1_quxn8"]
+
+[node name="BasePlayerPile" type="Area2D"]
+script = ExtResource("1_quxn8")
+metadata/_custom_type_script = "uid://8gg1pjxkd3aq"

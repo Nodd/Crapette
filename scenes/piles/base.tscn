@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bt4crwbnmavmk"]
+
+[ext_resource type="Script" uid="uid://8gg1pjxkd3aq" path="res://scripts/piles/base.gd" id="1_njmgb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2po0"]
+
+[node name="BasePile" type="Area2D"]
+script = ExtResource("1_njmgb")
+pile_type = null
+index = null
+card_offset = null
+size = null
+center_position = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n2po0")

@@ -7,7 +7,7 @@ signal drag_start_signal(card:Card)
 @export_range(1,13) var rank := 1
 @export_range(0,1) var player := 0
 @export var face_up := true
-var pile: Pile
+var pile: BasePile
 
 const RANK_STR : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
@@ -103,14 +103,14 @@ func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
 
-var pile_entered: Pile = null
+var pile_entered: BasePile = null
 
 func _on_area_entered(area):
-	if not self.dragging or area is not Pile:
+	if not self.dragging or area is not BasePile:
 		return
 	pile_entered = area
 
 func _on_area_exited(area):
-	if not self.dragging or area is not Pile:
+	if not self.dragging or area is not BasePile:
 		return
 	pile_entered = null

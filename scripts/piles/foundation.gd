@@ -1,5 +1,5 @@
-extends Pile
-class_name PileFoundation
+extends BasePile
+class_name FoundationPile
 
 var suit: C.Suit
 

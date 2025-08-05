@@ -1,5 +1,5 @@
-extends Pile
-class_name PileTableau
+extends BasePile
+class_name TableauPile
 
 func _ready():
 	pile_type = "tableau"

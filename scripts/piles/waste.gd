@@ -1,5 +1,5 @@
-extends PilePlayer
-class_name PileWaste
+extends BasePlayerPile
+class_name WastePile
 
 func _ready():
 	pile_type = "waste"

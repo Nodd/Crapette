@@ -1,6 +1,6 @@
 extends Node2D
 
-var piles: Dictionary[String, Pile] = {}
+var piles: Dictionary[String, BasePile] = {}
 
 ## Initialization
 
@@ -17,11 +17,11 @@ func _ready():
 func setup_collision_shape():
 	$CollisionShape2D.shape.extents = C.BOARD_SIZE / 2
 
-var pile_crape_scene := preload("res://scenes/pile_crape.tscn")
-var pile_foundation_scene := preload("res://scenes/pile_foundation.tscn")
-var pile_stock_scene := preload("res://scenes/pile_stock.tscn")
-var pile_tableau_scene := preload("res://scenes/pile_tableau.tscn")
-var pile_waste_scene := preload("res://scenes/pile_waste.tscn")
+var pile_crape_scene := preload("res://scenes/piles/crape.tscn")
+var pile_foundation_scene := preload("res://scenes/piles/foundation.tscn")
+var pile_stock_scene := preload("res://scenes/piles/stock.tscn")
+var pile_tableau_scene := preload("res://scenes/piles/tableau.tscn")
+var pile_waste_scene := preload("res://scenes/piles/waste.tscn")
 var card_scene := preload("res://scenes/card.tscn")
 
 func setup_piles():

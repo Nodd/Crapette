@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://stsqk58tdqg0"]
 
-[ext_resource type="Script" uid="uid://c5srhal25m8qb" path="res://scripts/pile_crape.gd" id="1_nor88"]
+[ext_resource type="Script" uid="uid://c5srhal25m8qb" path="res://scripts/piles/crape.gd" id="1_nor88"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nor88"]
 

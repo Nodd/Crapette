@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://bkpsd58321arp"]
 
-[ext_resource type="Script" uid="uid://b7gq0vgpf32ko" path="res://scripts/pile_waste.gd" id="1_iihbu"]
+[ext_resource type="Script" uid="uid://b7gq0vgpf32ko" path="res://scripts/piles/waste.gd" id="1_iihbu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iihbu"]
 
-[node name="PileWaste" type="Area2D"]
+[node name="WastePile" type="Area2D"]
 script = ExtResource("1_iihbu")
 metadata/_custom_type_script = "uid://3rffnbjccjxi"
 

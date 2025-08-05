@@ -1,5 +1,5 @@
-extends PilePlayer
-class_name PileStock
+extends BasePlayerPile
+class_name StockPile
 
 func _ready():
 	pile_type = "stock"

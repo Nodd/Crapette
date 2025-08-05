@@ -1,15 +1,8 @@
-extends Pile
-class_name PilePlayer
-
-var player: int
+extends BasePlayerPile
+class_name CrapePile
 
 func _ready():
-	player = index.x
-	name = "player%d_%s" % [index.x, pile_type]
-	position = Vector2(
-		side*(index.y-1)*(C.PILE_MARGIN + C.CARD_SIZE.x),
-		side*2.5*(C.CARD_SIZE.y + C.PILE_MARGIN))
-	card_offset = side * C.PLAYER_PILE_OFFSET
+	pile_type = "crape"
 
 	super._ready()
 
@@ -22,3 +15,11 @@ func can_flip_card(card: Card) -> bool:
 	if player != GameState.current_player:
 		return false
 	return super.can_flip_card(card)
+
+func can_drop_card(card: Card) -> bool:
+	return (
+		player != GameState.current_player
+		and not is_empty()
+		and top_card().face_up
+		and card.is_same_suit_above_or_below(top_card())
+	)

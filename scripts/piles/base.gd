@@ -1,5 +1,5 @@
 extends Area2D
-class_name Pile
+class_name BasePile
 
 var cards: Array[Card] = []
 @export var pile_type: String = "foundation"   # "tableau", "stock", "waste", "crapette"

@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://b3hvbtff4ax5t"]
 
-[ext_resource type="Script" uid="uid://bq84lstijbnfs" path="res://scripts/pile_stock.gd" id="1_w4c8i"]
+[ext_resource type="Script" uid="uid://bq84lstijbnfs" path="res://scripts/piles/stock.gd" id="1_w4c8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w4c8i"]
 
-[node name="PileStock" type="Area2D"]
+[node name="StockPile" type="Area2D"]
 script = ExtResource("1_w4c8i")
 metadata/_custom_type_script = "uid://3rffnbjccjxi"
 
