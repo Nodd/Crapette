@@ -32,8 +32,6 @@ func _ready() -> void:
 	set_texture()
 	setup_collision_shape()
 	$Area2DMouse.connect("input_event", _on_input_event)
-	$Area2DPile.connect("area_entered", _on_area_entered)
-	$Area2DPile.connect("area_exited", _on_area_exited)
 
 func setup_collision_shape():
 	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
@@ -109,13 +107,3 @@ func set_dragged_position(new_position: Vector2) -> void:
 	position = new_position - grabbed_offset
 
 var pile_entered: BasePile = null
-
-func _on_area_entered(area):
-	if not self.dragging or area is not BasePile:
-		return
-	pile_entered = area
-
-func _on_area_exited(area):
-	if not self.dragging or area is not BasePile:
-		return
-	pile_entered = null
