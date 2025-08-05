@@ -3,6 +3,7 @@ class_name WastePile
 
 func _ready():
 	pile_type = "waste"
+	card_offset = side * C.PLAYER_PILE_OFFSET
 
 	super._ready()
 

@@ -3,6 +3,7 @@ class_name CrapePile
 
 func _ready():
 	pile_type = "crape"
+	card_offset = -side * C.PLAYER_PILE_OFFSET
 
 	super._ready()
 
