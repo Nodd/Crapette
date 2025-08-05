@@ -23,7 +23,16 @@ func is_same_suit_above_or_below(other: Card):
 	return self.suit == other.suit and (self.rank == other.rank-1 or self.rank == other.rank+1)
 
 func is_other_color_below(other: Card):
-	return self.suit == other.suit and (self.rank == other.rank-1)
+	if rank != other.rank-1:
+		return false
+	match other.suit:
+		C.Suit.diamond, C.Suit.heart:
+			return suit == C.Suit.club or suit == C.Suit.spade
+		C.Suit.club, C.Suit.spade:
+			return suit == C.Suit.diamond or suit == C.Suit.heart
+		_:
+			push_error("Unknown suit ", other.suit)
+			return false
 
 ## Card texture
 
