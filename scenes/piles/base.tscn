@@ -10,7 +10,6 @@ pile_type = null
 index = null
 card_offset = null
 size = null
-center_position = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_n2po0")

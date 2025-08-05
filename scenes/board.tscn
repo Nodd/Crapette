@@ -1,15 +1,27 @@
-[gd_scene load_steps=3 format=3 uid="uid://p80gjqrufn0k"]
+[gd_scene load_steps=5 format=3 uid="uid://p80gjqrufn0k"]
 
 [ext_resource type="Script" uid="uid://ihmkebc26aof" path="res://scripts/board.gd" id="1_bw3vb"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5topn"]
-size = Vector2(3004, 3004)
+[sub_resource type="Gradient" id="Gradient_bw3vb"]
+colors = PackedColorArray(0, 0.635294, 0, 1, 0, 0.486275, 0, 1)
 
-[node name="Board" type="Area2D"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tx6nw"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nglv8"]
+color_ramp = SubResource("Gradient_bw3vb")
+noise = SubResource("FastNoiseLite_tx6nw")
+
+[node name="Board" type="Node2D"]
+z_index = -1
+texture_repeat = 2
 script = ExtResource("1_bw3vb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_5topn")
-debug_color = Color(0.85098, 0.278431, 0.623529, 0.419608)
-
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="background" type="Sprite2D" parent="."]
+show_behind_parent = true
+z_index = -2
+texture_repeat = 2
+scale = Vector2(6, 6)
+texture = SubResource("NoiseTexture2D_nglv8")
+region_rect = Rect2(0, 0, 640, 360)

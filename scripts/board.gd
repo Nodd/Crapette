@@ -9,13 +9,9 @@ func _ready():
 	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
 
-	setup_collision_shape()
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
 	add_all_cards_for_test()
-
-func setup_collision_shape():
-	$CollisionShape2D.shape.extents = C.BOARD_SIZE / 2
 
 var pile_crape_scene := preload("res://scenes/piles/crape.tscn")
 var pile_foundation_scene := preload("res://scenes/piles/foundation.tscn")
