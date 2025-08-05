@@ -10,7 +10,7 @@ func _ready():
 		side*(C.CARD_SIZE.y + C.PILE_MARGIN)*0.5,
 		(C.CARD_SIZE.y + C.PILE_MARGIN)*(index.y-1.5))
 	size = Vector2(C.CARD_SIZE.y, C.CARD_SIZE.y)
-	suit = index.y
+	suit = index.y as C.Suit
 
 	super._ready()
 
