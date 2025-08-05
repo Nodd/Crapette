@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ihmkebc26aof" path="res://scripts/board.gd" id="1_bw3vb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5topn"]
-size = Vector2(1013, 103)
+size = Vector2(3004, 3004)
 
 [node name="Board" type="Area2D"]
 script = ExtResource("1_bw3vb")
