@@ -6,14 +6,24 @@ var cards: Array[Card] = []
 @export var index: Vector2i
 @export var card_offset: float = 0  # Offset between cards
 @export var size: Vector2 = C.CARD_SIZE
-@export var center_position: Vector2 = Vector2(0,0)
 var side: int
+var rect: Rect2
 
 func _ready() -> void:
+	add_to_group("piles")
 	setup_collision_shape()
 
 func setup_collision_shape():
 	$CollisionShape2D.shape.extents = size / 2
+
+func get_rect() -> Rect2:
+	return Rect2(
+		$CollisionShape2D.position + position - $CollisionShape2D.shape.size/2,
+		$CollisionShape2D.shape.size
+	)
+
+func has_point(point: Vector2) -> bool:
+	return get_rect().has_point(point)
 
 func add_card(card: Card) -> void:
 	cards.append(card)

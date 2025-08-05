@@ -92,12 +92,17 @@ func stop_dragging():
 	# Finish dragging and drop card
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	dragging = false
-	if pile_entered and pile_entered.can_drop_card(self):
+
+	var target_pile = null
+	for pile_candidate in get_tree().get_nodes_in_group("piles"):
+		if pile_candidate.has_point(global_position):
+			target_pile = pile_candidate
+			break
+	if target_pile and target_pile.can_drop_card(self):
 		pile.remove_card(self)
-		pile_entered.add_card(self)
+		target_pile.add_card(self)
 	else:
-		# pile.update_top_card_position()
-		pile.update_all_cards_position()
+		pile.update_top_card_position()
 
 func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
