@@ -1,4 +1,5 @@
 extends Node2D
+class_name Board
 
 var piles: Dictionary[String, BasePile] = {}
 
@@ -8,10 +9,11 @@ var piles: Dictionary[String, BasePile] = {}
 func _ready():
 	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
-
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
-	add_all_cards_for_test()
+
+	var decks = Decks.new()
+	decks.deal_cards(self)
 
 var pile_crape_scene := preload("res://scenes/piles/crape.tscn")
 var pile_foundation_scene := preload("res://scenes/piles/foundation.tscn")
@@ -37,20 +39,6 @@ func add_pile(pile_type_scene, i, j, side):
 	pile.side = side
 	add_child(pile)
 	piles[pile.name] = pile
-
-func add_all_cards_for_test():
-	var card: Card
-	for player in range(C.NB_PLAYERS):
-		for suit in C.Suit.values():
-			for rank in range(C.NB_RANKS, 0, -1):
-				card = card_scene.instantiate()
-				card.player = player
-				card.suit = suit
-				card.rank = rank
-				card.face_up = false
-				piles["player%d_stock" % player].add_card(card)
-
-				card.drag_start_signal.connect(dragslot)
 
 ## Input and card movement
 

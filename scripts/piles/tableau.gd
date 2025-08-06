@@ -3,7 +3,7 @@ class_name TableauPile
 
 func _ready():
 	pile_type = "tableau"
-	name = "tableau_%d%d" % [index.x, index.y]
+	name = "tableau%d%d" % [index.x, index.y]
 	position = Vector2(  # Position of the first card
 		side*(C.PILE_MARGIN*1.5 + C.CARD_SIZE.y + C.CARD_SIZE.x*0.5),
 		-(C.CARD_SIZE.y + C.PILE_MARGIN)*(index.y-1.5))

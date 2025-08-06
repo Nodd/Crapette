@@ -6,7 +6,7 @@ signal drag_start_signal(card:Card)
 @export var suit: C.Suit = C.Suit.spade
 @export_range(1,13) var rank := 1
 @export_range(0,1) var player := 0
-@export var face_up := true
+@export var face_up := false
 var pile: BasePile
 
 const RANK_STR : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
