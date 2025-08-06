@@ -3,23 +3,10 @@ class_name Decks
 
 var card_scene := preload("res://scenes/card.tscn")
 
-func add_all_cards_for_test(board: Board):
-	for player in range(C.NB_PLAYERS):
-		for suit in C.Suit.values():
-			for rank in range(C.NB_RANKS, 0, -1):
-				var card = card_scene.instantiate()
-				card.player = player
-				card.suit = suit
-				card.rank = rank
-				card.face_up = false
-				board.piles["stock%d" % player].add_card(card)
-
-				card.drag_start_signal.connect(board.dragslot)
-
 func deal_cards(board: Board):
 	for player in range(C.NB_PLAYERS):
 		var deck: Array[Card] = create_deck_for_player(board, player)
-		var card
+		var card: Card
 		for i in range(C.NB_SUITS):
 			card = deck.pop_back()
 			card.face_up = true
@@ -36,8 +23,8 @@ func deal_cards(board: Board):
 func create_deck_for_player(board: Board, player: int) -> Array[Card]:
 	var cards: Array[Card] = []
 	for suit in C.Suit.values():
-		for rank in range(C.NB_RANKS, 0, -1):
-			var card = card_scene.instantiate()
+		for rank in range(1, C.NB_RANKS+1):
+			var card: Card = card_scene.instantiate()
 			card.player = player
 			card.suit = suit
 			card.rank = rank
@@ -45,3 +32,16 @@ func create_deck_for_player(board: Board, player: int) -> Array[Card]:
 			cards.append(card)
 	cards.shuffle()
 	return cards
+
+func add_all_cards_for_test(board: Board):
+	for player in range(C.NB_PLAYERS):
+		for suit in C.Suit.values():
+			for rank in range(C.NB_RANKS, 0, -1):
+				var card = card_scene.instantiate()
+				card.player = player
+				card.suit = suit
+				card.rank = rank
+				card.face_up = false
+				board.piles["stock%d" % player].add_card(card)
+
+				card.drag_start_signal.connect(board.dragslot)

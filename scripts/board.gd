@@ -5,12 +5,12 @@ var piles: Dictionary[String, BasePile] = {}
 
 ## Initialization
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
+	card_moved_signal.connect(card_moved)
 
 	var decks = Decks.new()
 	decks.deal_cards(self)
@@ -42,6 +42,7 @@ func add_pile(pile_type_scene, i, j, side):
 
 ## Input and card movement
 
+signal card_moved_signal(card:Card, prev_pile: BasePile, new_pile:BasePile)
 var card_dragging: Card
 
 func dragslot(card: Card):
@@ -67,3 +68,23 @@ func _input(event) -> void:
 #		# TODO : check if correct on mobile device
 #		if event.pressed and event.get_index() == 0:
 #			self.position = event.get_position()
+
+func card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
+	if new_pile is WastePile and new_pile.player == GameState.current_player:
+		end_of_turn()
+	elif (
+			piles["stock%d" % GameState.current_player].is_empty()
+			and  piles["waste%d" % GameState.current_player].is_empty()
+			and  piles["crape%d" % GameState.current_player].is_empty()
+		):
+		print("Player %d wins !!!" % GameState.current_player)
+
+func end_of_turn():
+	# Check that the crape's top card is visible
+	var crape = piles["crape%d" % GameState.current_player]
+	if not crape.is_empty():
+		var top_card = crape.top_card()
+		if not top_card.face_up:
+			top_card.flip()
+
+	GameState.switch_player()

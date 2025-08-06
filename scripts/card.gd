@@ -9,14 +9,13 @@ signal drag_start_signal(card:Card)
 @export var face_up := false
 var pile: BasePile
 
-const RANK_STR : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 
-func to_str() -> String:
-	return "<Card({rank} {suit} {up} player{player})>".format(
-		{"rank":RANK_STR[rank],
-		"suit":str(suit),
+func _to_string() -> String:
+	return "<Card({rank}{suit}{player}{up})>".format(
+		{"rank":C.RANK_SYMBOL[rank],
+		"suit":C.SUIT_SYMBOL[suit],
 		"player":player,
-		"up":"up" if face_up else "down"}
+		"up":"🃟" if face_up else "🂠"}
 	)
 
 func is_same_suit_above_or_below(other: Card):
@@ -46,11 +45,12 @@ func setup_collision_shape():
 	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
 	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
 
+const TEXTURE_RANK : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 func set_texture() -> void:
 	var texture_path: String
 	if face_up:
 		texture_path = "res://assets/png/cards/{rank}_{suit}.png".format(
-			{"suit":C.suit_str(suit), "rank":RANK_STR[self.rank]})
+			{"suit":C.suit_str(suit), "rank":TEXTURE_RANK[self.rank]})
 	elif player == 1:
 		texture_path = "res://assets/png/backs/back-blue.png"
 	else:
@@ -106,7 +106,6 @@ func stop_dragging():
 			target_pile = pile_candidate
 			break
 	if target_pile and target_pile.can_drop_card(self):
-		pile.remove_card(self)
 		target_pile.add_card(self)
 	else:
 		pile.update_top_card_position()

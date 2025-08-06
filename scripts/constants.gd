@@ -1,6 +1,12 @@
 extends Node
 
 enum Suit {spade, diamond, club, heart}  # Also defines the foundation piles order
+const SUIT_SYMBOL := {
+	Suit.spade: "♠",
+	Suit.diamond: "♦",
+	Suit.club: "♣",
+	Suit.heart: "♥",
+}
 const NB_SUITS := len(Suit)
 func suit_str(suit: Suit) -> String:
 	return Suit.keys()[suit]
@@ -15,6 +21,8 @@ func same_suit_color(suit: Suit, other: Suit) -> bool:
 			return false
 
 const NB_RANKS := 13
+const RANK_SYMBOL := [" ", "A", "2", "3", "4", "5", "6", "7", "8", "9", "0", "J", "Q", "K"]
+
 const NB_CARDS := NB_SUITS * NB_RANKS
 const NB_CARDS_CRAPE := 13
 const NB_PLAYERS := 2

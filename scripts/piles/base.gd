@@ -2,16 +2,23 @@ extends Area2D
 class_name BasePile
 
 var cards: Array[Card] = []
-@export var pile_type: String = "foundation"   # "tableau", "stock", "waste", "crapette"
-@export var index: Vector2i
-@export var card_offset: float = 0  # Offset between cards
-@export var size: Vector2 = C.CARD_SIZE
+var pile_type: String = "foundation"   # "tableau", "stock", "waste", "crapette"
+var index: Vector2i
+var card_offset: float = 0  # Offset between cards
+var size: Vector2 = C.CARD_SIZE
 var side: int
 var rect: Rect2
 
 func _ready() -> void:
 	add_to_group("piles")
 	setup_collision_shape()
+
+func _to_string() -> String:
+	return "<{pile_type}({i0},{i1})>".format({
+		"pile_type":pile_type.capitalize(),
+		"i0":index.x,
+		"i1":index.y,
+	})
 
 func setup_collision_shape():
 	$CollisionShape2D.shape.extents = size / 2
@@ -26,10 +33,24 @@ func has_point(point: Vector2) -> bool:
 	return get_rect().has_point(point)
 
 func add_card(card: Card) -> void:
+	var prev_pile: BasePile = card.pile
+	if prev_pile:
+		prev_pile.forget_card(card)
+
 	cards.append(card)
 	add_child(card)
 	card.pile = self
 	update_top_card_position()
+	print(prev_pile, card, card.pile)
+
+	if prev_pile:
+		print("emit")
+		get_parent().card_moved_signal.emit(card, prev_pile, self)
+
+func forget_card(card: Card) -> void:
+	cards.erase(card)
+	if card.get_parent() == self:
+		remove_child(card)
 
 func remove_card(card: Card) -> void:
 	cards.erase(card)
