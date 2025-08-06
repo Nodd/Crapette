@@ -1,6 +1,6 @@
 extends Node
 
-enum Suit {club, diamond, spade, heart}
+enum Suit {spade, diamond, club, heart}  # Also defines the foundation piles order
 const NB_SUITS := len(Suit)
 func suit_str(suit: Suit) -> String:
 	return Suit.keys()[suit]
