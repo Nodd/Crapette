@@ -20,4 +20,4 @@ func can_drop_card(card: Card) -> bool:
 			and card.is_same_suit_above_or_below(top_card())
 		)
 	else:
-		return true
+		return card.pile is StockPile
