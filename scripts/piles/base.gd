@@ -41,10 +41,8 @@ func add_card(card: Card) -> void:
 	add_child(card)
 	card.pile = self
 	update_top_card_position()
-	print(prev_pile, card, card.pile)
 
 	if prev_pile:
-		print("emit")
 		get_parent().card_moved_signal.emit(card, prev_pile, self)
 
 func forget_card(card: Card) -> void:
