@@ -29,16 +29,18 @@ func setup_piles():
 		for j in range(C.NB_SUITS):
 			add_pile(pile_foundation_scene, i, j, side)
 			add_pile(pile_tableau_scene, i, j, side)
-		add_pile(pile_stock_scene, i, 0, side)
+		var pile: StockPile = add_pile(pile_stock_scene, i, 0, side)
+		pile.click_empty_stock_signal.connect(on_click_empty_stock)
 		add_pile(pile_waste_scene, i, 1, side)
 		add_pile(pile_crape_scene, i, 2, side)
 
-func add_pile(pile_type_scene, i, j, side):
+func add_pile(pile_type_scene, i, j, side) -> BasePile:
 	var pile = pile_type_scene.instantiate()
 	pile.index = Vector2i(i, j)
 	pile.side = side
 	add_child(pile)
 	piles[pile.name] = pile
+	return pile
 
 ## Input and card movement
 
@@ -88,3 +90,34 @@ func end_of_turn():
 			top_card.flip()
 
 	GameState.switch_player()
+
+## Empty stock
+
+func on_click_empty_stock():
+	if not piles["waste%d" % GameState.current_player].is_empty():
+		flip_waste()
+	else:
+		# End of turn in the rare case of crape not empty
+		end_of_turn()
+
+func flip_waste():
+	var stock = piles["stock%d" % GameState.current_player]
+	var cards = piles["waste%d" % GameState.current_player].cards.duplicate()
+	cards.reverse()
+	for card in cards:
+		card.flip()
+		stock.add_card(card)
+
+## Crapette mode
+
+func register_last_crapette_action(card):
+	"""Check and register if the card move is a crapette possibility.
+
+	There are multiple cases:
+	- if a card is flipped from the stock
+		- the crape is not face up
+		- the crape could be placed on the board
+		- a card on the tableau could go be placed on the foundation
+	- if a card is flipped/moved from the crape
+		- a card on the tableau could go be placed on the foundation
+	"""
