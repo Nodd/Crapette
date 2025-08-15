@@ -11,6 +11,9 @@ func _ready():
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
 	card_moved_signal.connect(card_moved)
+	card_moved_signal.connect(crapette_register_card_move)
+	card_flipped_signal.connect(crapette_register_card_flip)
+	waste_flipped_signal.connect(crapette_register_waste_flip)
 
 	var decks = Decks.new()
 	decks.deal_cards(self)
@@ -44,7 +47,9 @@ func add_pile(pile_type_scene, i, j, side) -> BasePile:
 
 ## Input and card movement
 
-signal card_moved_signal(card:Card, prev_pile: BasePile, new_pile:BasePile)
+signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
+signal card_flipped_signal(card: Card)
+signal waste_flipped_signal(pile: WastePile)
 var card_dragging: Card
 
 func dragslot(card: Card):
@@ -107,8 +112,36 @@ func flip_waste():
 	for card in cards:
 		card.flip()
 		stock.add_card(card)
+	waste_flipped_signal.emit(GameState.current_player)
 
 ## Crapette mode
+
+var crapette_history: Array[CardAction]
+
+func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePile):
+	var action = CardAction.create_move(card, prev_pile, new_pile)
+	if new_pile is FoundationPile:
+		# Reset history
+		crapette_history.clear()
+	elif prev_pile is BasePlayerPile:
+		# Restart history
+		crapette_history.clear()
+		crapette_history.append(action)
+	else:
+		# Continue history
+		crapette_history.append(action)
+	print(crapette_history)
+
+func crapette_register_card_flip(card:Card):
+	# Restart history
+	crapette_history.clear()
+	crapette_history.append(CardAction.create_flip(card))
+	print(crapette_history)
+
+func crapette_register_waste_flip(player: int):
+	# Continue history
+	crapette_history.append(CardAction.create_flip_waste(player))
+	print(crapette_history)
 
 func register_last_crapette_action(card):
 	"""Check and register if the card move is a crapette possibility.

@@ -32,6 +32,9 @@ func get_rect() -> Rect2:
 func has_point(point: Vector2) -> bool:
 	return get_rect().has_point(point)
 
+func board() -> Board:
+	return self.get_parent()
+
 func add_card(card: Card) -> void:
 	var prev_pile: BasePile = card.pile
 	if prev_pile:

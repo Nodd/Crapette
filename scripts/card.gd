@@ -3,20 +3,34 @@ class_name Card
 
 signal drag_start_signal(card:Card)
 
-@export var suit: C.Suit = C.Suit.spade
-@export_range(1,13) var rank := 1
-@export_range(0,1) var player := 0
-@export var face_up := false
+var suit: C.Suit = C.Suit.spade
+var rank := 1
+var player := 0
+var face_up := false
 var pile: BasePile
 
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	name = "card{rank}{suit}{player}".format({
+		"rank":C.RANK_SYMBOL[rank],
+		"suit":C.SUIT_SYMBOL[suit],
+		"player":player
+	})
+	set_texture()
+	setup_collision_shape()
+
+func setup_collision_shape():
+	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
+	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
+	$Area2DMouse.connect("input_event", _on_input_event)
 
 func _to_string() -> String:
-	return "<Card({rank}{suit}{player}{up})>".format(
-		{"rank":C.RANK_SYMBOL[rank],
+	return "<Card({rank}{suit}{player}{up})>".format({
+		"rank":C.RANK_SYMBOL[rank],
 		"suit":C.SUIT_SYMBOL[suit],
 		"player":player,
-		"up":"🃟" if face_up else "🂠"}
-	)
+		"up":"🃟" if face_up else "🂠"
+	})
 
 func is_same_suit_above_or_below(other: Card):
 	return self.suit == other.suit and (self.rank == other.rank-1 or self.rank == other.rank+1)
@@ -34,16 +48,6 @@ func is_other_color_below(other: Card):
 			return false
 
 ## Card texture
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	set_texture()
-	setup_collision_shape()
-	$Area2DMouse.connect("input_event", _on_input_event)
-
-func setup_collision_shape():
-	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
-	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
 
 const TEXTURE_RANK : Array[String] = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
 func set_texture() -> void:
@@ -65,6 +69,7 @@ func set_texture() -> void:
 func flip() -> void:
 	face_up = not face_up
 	set_texture()
+	pile.board().card_flipped_signal.emit(self)
 
 ## Card movement
 
