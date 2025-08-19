@@ -95,6 +95,13 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	dragging = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
 
+	# Place the card on top
+	# Cards are children bo piles, and piles are children of the board.
+	# The card should already be at the top of its pile.
+	pile.board().move_child(pile, -1)
+
+	scale = Vector2(1.1, 1.1)
+
 	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
 	# the card and the card does not receive the event any more.
@@ -104,6 +111,7 @@ func stop_dragging():
 	# Finish dragging and drop card
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	dragging = false
+	scale = Vector2(1, 1)
 
 	var target_pile = null
 	for pile_candidate in get_tree().get_nodes_in_group("piles"):
