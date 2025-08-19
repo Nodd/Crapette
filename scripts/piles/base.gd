@@ -11,7 +11,7 @@ var rect: Rect2
 
 func _ready() -> void:
 	add_to_group("piles")
-	setup_collision_shape()
+	setup_collision()
 
 func _to_string() -> String:
 	return "<{pile_type}({i0},{i1})>".format({
@@ -20,7 +20,8 @@ func _to_string() -> String:
 		"i1":index.y,
 	})
 
-func setup_collision_shape():
+func setup_collision():
+	z_index = 1
 	$CollisionShape2D.shape.extents = size / 2
 
 func get_rect() -> Rect2:
@@ -28,6 +29,15 @@ func get_rect() -> Rect2:
 		$CollisionShape2D.position + position - $CollisionShape2D.shape.size/2,
 		$CollisionShape2D.shape.size
 	)
+
+func _input_event(viewport, event, _shape_idx) -> void:
+	# Ignore inputs by default
+	if (
+		event is InputEventMouseButton
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and event.pressed
+	):
+		viewport.set_input_as_handled()
 
 func has_point(point: Vector2) -> bool:
 	return get_rect().has_point(point)
@@ -41,17 +51,19 @@ func add_card(card: Card) -> void:
 		prev_pile.forget_card(card)
 
 	cards.append(card)
-	add_child(card)
 	card.pile = self
 	update_top_card_position()
+
+	# Only the top card is active
+	card.set_enable_mouse(true)
+	if len(cards) >= 2:
+		cards[-2].set_enable_mouse(false)
 
 	if prev_pile:
 		get_parent().card_moved_signal.emit(card, prev_pile, self)
 
 func forget_card(card: Card) -> void:
 	cards.erase(card)
-	if card.get_parent() == self:
-		remove_child(card)
 
 func remove_card(card: Card) -> void:
 	cards.erase(card)
@@ -66,7 +78,7 @@ func top_card() -> Card:
 	return cards.back() if cards.size() > 0 else null
 
 func card_position(i: int) -> Vector2:
-	return Vector2(i*card_offset, 0)
+	return position + Vector2(i*card_offset, 0)
 
 func update_all_cards_position() -> void:
 	for i in range(cards.size()):

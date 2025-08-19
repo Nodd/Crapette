@@ -1,4 +1,4 @@
-extends Node2D  # We could use KinematicBody2D in the future to have cute animations ?
+extends Area2D  # We could use KinematicBody2D in the future to have cute animations ?
 class_name Card
 
 signal drag_start_signal(card:Card)
@@ -17,12 +17,15 @@ func _ready() -> void:
 		"player":player
 	})
 	set_texture()
-	setup_collision_shape()
+	setup_collision()
 
-func setup_collision_shape():
-	$Area2DMouse/CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
+func setup_collision():
+	z_index = 2
+	$CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
 	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
-	$Area2DMouse.connect("input_event", _on_input_event)
+
+func set_enable_mouse(enable: bool):
+	set_pickable(enable)
 
 func _to_string() -> String:
 	return "<Card({rank}{suit}{player}{up})>".format({
@@ -76,14 +79,18 @@ func flip() -> void:
 var dragging := false
 var grabbed_offset := Vector2(0, 0)
 
-func _on_input_event(_viewport, event, _shape_idx) -> void:
+func _input_event(viewport, event, _shape_idx) -> void:
+	if dragging:
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if not face_up:
 			if pile.can_flip_card(self):
 				flip()
+				viewport.set_input_as_handled()
 		else:
 			if pile.can_take_card(self):
 				start_dragging(event)
+				viewport.set_input_as_handled()
 
 	# TODO: For mobile devices
 	#elif event is InputEventScreenTouch:
@@ -98,7 +105,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	# Place the card on top
 	# Cards are children bo piles, and piles are children of the board.
 	# The card should already be at the top of its pile.
-	pile.board().move_child(pile, -1)
+	get_parent().move_child(self, -1)
 
 	scale = Vector2(1.1, 1.1)
 

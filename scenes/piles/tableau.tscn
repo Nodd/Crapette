@@ -5,6 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_un32q"]
 
 [node name="TableauPile" type="Area2D"]
+input_pickable = false
 script = ExtResource("1_un32q")
 metadata/_custom_type_script = "uid://8gg1pjxkd3aq"
 

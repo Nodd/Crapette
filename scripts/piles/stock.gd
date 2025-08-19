@@ -9,13 +9,11 @@ func _ready():
 
 	super._ready()
 
-	connect("input_event", _on_input_event)
-
 func can_drop_card(_card: Card) -> bool:
 	return false
 
 
-func _on_input_event(_viewport, event, _shape_idx) -> void:
+func _input_event(viewport, event, _shape_idx) -> void:
 	if (
 		event is InputEventMouseButton
 		and event.button_index == MOUSE_BUTTON_LEFT
@@ -24,6 +22,9 @@ func _on_input_event(_viewport, event, _shape_idx) -> void:
 		and player == GameState.current_player
 	):
 		click_empty_stock_signal.emit()
+		viewport.set_input_as_handled()
+	else:
+		super._input_event(viewport, event, _shape_idx)
 
 	# TODO: For mobile devices
 	#elif event is InputEventScreenTouch:

@@ -1,19 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://p80gjqrufn0k"]
+[gd_scene load_steps=3 format=3 uid="uid://p80gjqrufn0k"]
 
 [ext_resource type="Script" uid="uid://ihmkebc26aof" path="res://scripts/board.gd" id="1_bw3vb"]
-[ext_resource type="Texture2D" uid="uid://dki3avwfaj0uj" path="res://assets/png/pocker-background.png" id="2_tx6nw"]
-
-[sub_resource type="Gradient" id="Gradient_bw3vb"]
-colors = PackedColorArray(0, 0.635294, 0, 1, 0, 0.486275, 0, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_tx6nw"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nglv8"]
-color_ramp = SubResource("Gradient_bw3vb")
-noise = SubResource("FastNoiseLite_tx6nw")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tx6nw"]
-size = Vector2(3004, 3004)
+[ext_resource type="PackedScene" uid="uid://cnulo71aakvx7" path="res://scenes/background.tscn" id="2_tx6nw"]
 
 [node name="Board" type="Node2D"]
 z_index = -1
@@ -22,21 +10,5 @@ script = ExtResource("1_bw3vb")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="RandomBackground" type="Sprite2D" parent="."]
-visible = false
-show_behind_parent = true
+[node name="Background" parent="." instance=ExtResource("2_tx6nw")]
 z_index = -2
-texture_repeat = 2
-scale = Vector2(6, 6)
-texture = SubResource("NoiseTexture2D_nglv8")
-region_rect = Rect2(0, 0, 640, 360)
-
-[node name="ImageBackground" type="Sprite2D" parent="."]
-z_index = -2
-scale = Vector2(2.01, 2.01)
-texture = ExtResource("2_tx6nw")
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("RectangleShape2D_tx6nw")

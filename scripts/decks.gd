@@ -10,14 +10,17 @@ func deal_cards(board: Board):
 		for i in range(C.NB_SUITS):
 			card = deck.pop_back()
 			card.face_up = true
+			board.add_card(card)
 			board.piles["tableau%d%d" % [player, i]].add_card(card)
 		for i in range(C.NB_CARDS_CRAPE):
 			card = deck.pop_back()
 			if i == C.NB_CARDS_CRAPE-1:
 				card.face_up = true
+			board.add_card(card)
 			board.piles["crape%d" % player].add_card(card)
 		for i in range(len(deck)):
 			card = deck.pop_back()
+			board.add_card(card)
 			board.piles["stock%d" % player].add_card(card)
 
 func create_deck_for_player(board: Board, player: int) -> Array[Card]:

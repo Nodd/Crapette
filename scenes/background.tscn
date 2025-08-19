@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnulo71aakvx7"]
+
+[ext_resource type="Texture2D" uid="uid://dki3avwfaj0uj" path="res://assets/png/pocker-background.png" id="1_bkp1e"]
+[ext_resource type="Script" uid="uid://csiak6eyupgm5" path="res://scripts/background.gd" id="1_y0upk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0upk"]
+size = Vector2(3004, 3004)
+
+[node name="Background" type="Area2D"]
+script = ExtResource("1_y0upk")
+
+[node name="ImageBackground" type="Sprite2D" parent="."]
+z_index = -2
+scale = Vector2(2.01, 2.01)
+texture = ExtResource("1_bkp1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_y0upk")

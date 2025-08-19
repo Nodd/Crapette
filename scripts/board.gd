@@ -6,12 +6,15 @@ var piles: Dictionary[String, BasePile] = {}
 ## Initialization
 
 func _ready():
+	# Needed to have consistent mouse clicks management
+	get_viewport().physics_object_picking_sort = true
+
 	print("BOARD_SIZE:", C.BOARD_SIZE)
 	print("BOARD_RATIO:", C.BOARD_RATIO)
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
 
-	$Area2D.connect("input_event", _on_input_event)
+	move_child($Background, 0)
 	card_moved_signal.connect(card_moved)
 	card_moved_signal.connect(crapette_register_card_move)
 	card_flipped_signal.connect(crapette_register_card_flip)
@@ -46,6 +49,9 @@ func add_pile(pile_type_scene, i, j, side) -> BasePile:
 	add_child(pile)
 	piles[pile.name] = pile
 	return pile
+
+func add_card(card: Card):
+	add_child(card)
 
 ## Input and card movement
 
@@ -152,18 +158,3 @@ func crapette_register_waste_flip(player: int):
 	# Continue history
 	crapette_history.append(CardAction.create_flip_waste(player))
 	print(crapette_history)
-
-
-const texture_background = preload("res://assets/png/pocker-background.png")
-const texture_background_crapette = preload("res://assets/png/pocker-background-crapette.png")
-
-func toggle_crapette_mode():
-	var crapette_mode = GameState.toggle_crapette_mode()
-	if crapette_mode:
-		$ImageBackground.texture = texture_background_crapette
-	else:
-		$ImageBackground.texture = texture_background
-
-func _on_input_event(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		toggle_crapette_mode()

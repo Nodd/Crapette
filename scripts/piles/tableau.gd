@@ -14,8 +14,8 @@ func _ready():
 
 	super._ready()
 
-func setup_collision_shape():
-	super.setup_collision_shape()
+func setup_collision():
+	super.setup_collision()
 	$CollisionShape2D.position = Vector2(
 		0.5*side*(C.NB_RANKS-1)*C.TABLEAU_PILE_OFFSET,
 		0)
