@@ -8,3 +8,4 @@ func switch_player():
 
 func toggle_crapette_mode():
 	is_crapette_mode = not is_crapette_mode
+	return is_crapette_mode

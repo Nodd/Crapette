@@ -10,6 +10,8 @@ func _ready():
 	print("BOARD_RATIO:", C.BOARD_RATIO)
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
+
+	$Area2D.connect("input_event", _on_input_event)
 	card_moved_signal.connect(card_moved)
 	card_moved_signal.connect(crapette_register_card_move)
 	card_flipped_signal.connect(crapette_register_card_flip)
@@ -116,6 +118,14 @@ func flip_waste():
 
 ## Crapette mode
 
+#There are multiple cases:
+#- if a card is flipped from the stock
+	#- the crape is not face up
+	#- the crape could be placed on the board
+	#- a card on the tableau could go be placed on the foundation
+#- if a card is flipped/moved from the crape
+	#- a card on the tableau could go be placed on the foundation
+
 var crapette_history: Array[CardAction]
 
 func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePile):
@@ -143,14 +153,17 @@ func crapette_register_waste_flip(player: int):
 	crapette_history.append(CardAction.create_flip_waste(player))
 	print(crapette_history)
 
-func register_last_crapette_action(card):
-	"""Check and register if the card move is a crapette possibility.
 
-	There are multiple cases:
-	- if a card is flipped from the stock
-		- the crape is not face up
-		- the crape could be placed on the board
-		- a card on the tableau could go be placed on the foundation
-	- if a card is flipped/moved from the crape
-		- a card on the tableau could go be placed on the foundation
-	"""
+const texture_background = preload("res://assets/png/pocker-background.png")
+const texture_background_crapette = preload("res://assets/png/pocker-background-crapette.png")
+
+func toggle_crapette_mode():
+	var crapette_mode = GameState.toggle_crapette_mode()
+	if crapette_mode:
+		$ImageBackground.texture = texture_background_crapette
+	else:
+		$ImageBackground.texture = texture_background
+
+func _on_input_event(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		toggle_crapette_mode()
