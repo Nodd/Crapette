@@ -22,6 +22,7 @@ func _ready():
 
 	var decks = Decks.new()
 	decks.deal_cards(self)
+	GameState.compute_first_player(self)
 
 var pile_crape_scene := preload("res://scenes/piles/crape.tscn")
 var pile_foundation_scene := preload("res://scenes/piles/foundation.tscn")
