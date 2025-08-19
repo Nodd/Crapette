@@ -16,6 +16,7 @@ func _ready() -> void:
 		"suit":C.SUIT_SYMBOL[suit],
 		"player":player
 	})
+	add_to_group("cards")
 	set_texture()
 	setup_collision()
 
