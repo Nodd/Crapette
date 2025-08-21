@@ -82,7 +82,7 @@ func update_all_cards_position() -> void:
 		cards[i].position = card_position(i)
 
 func update_top_card_position() -> void:
-	top_card().position = card_position(len(cards)-1)
+	top_card().animate_position(card_position(len(cards)-1))
 
 func can_take_card(card: Card) -> bool:
 	return not is_empty() and card.face_up and card == top_card()

@@ -107,7 +107,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	# The card should already be at the top of its pile.
 	get_parent().move_child(self, -1)
 
-	scale = Vector2(1.1, 1.1)
+	animate_scale(C.CARD_ZOOM_FACTOR)
 
 	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
@@ -118,7 +118,7 @@ func stop_dragging():
 	# Finish dragging and drop card
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	dragging = false
-	scale = Vector2(1, 1)
+	animate_scale(1.0)
 
 	var target_pile: BasePile = null
 	for pile_candidate in get_tree().get_nodes_in_group("piles"):
@@ -133,3 +133,17 @@ func stop_dragging():
 func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
+
+func animate_position(new_position: Vector2):
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position", new_position, C.DEFAULT_MOVE_DURATION)
+	tween.play()
+
+func animate_scale(new_scale: float):
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2(new_scale, new_scale), C.DEFAULT_MOVE_DURATION)
+	tween.play()
