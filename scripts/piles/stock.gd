@@ -8,6 +8,11 @@ func _ready():
 
 	super._ready()
 
+func can_flip_card(card):
+	if Game.crapette_mode:
+		return false
+	return super.can_flip_card(card)
+
 func can_drop_card(_card: Card) -> bool:
 	return false
 

@@ -3,27 +3,28 @@ extends Area2D
 
 func _ready() -> void:
 	Game.player_changed_signal.connect(player_changed)
+	Game.crapette_mode_enable_signal.connect(set_crapette_background)
+	Game.crapette_mode_disable_signal.connect(set_normal_background)
 
 ## Crapette
 
 const texture_background = preload("res://assets/png/pocker-background.png")
 const texture_background_crapette = preload("res://assets/png/pocker-background-crapette.png")
 
-func toggle_crapette_mode():
-	var crapette_mode = Game.toggle_crapette_mode()
-	if crapette_mode:
-		$ImageBackground.texture = texture_background_crapette
-	else:
-		$ImageBackground.texture = texture_background
+func set_normal_background() -> void:
+	$ImageBackground.texture = texture_background
 
-func _input_event(viewport, event, _shape_idx):
+func set_crapette_background() -> void:
+	$ImageBackground.texture = texture_background_crapette
+
+func _input_event(viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		toggle_crapette_mode()
+		Game.toggle_crapette_mode()
 		viewport.set_input_as_handled()
 
-func player_changed(player: int):
+func player_changed(player: int) -> void:
 	var side = 2 * player - 1
-	
+
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.set_ease(Tween.EASE_IN_OUT)

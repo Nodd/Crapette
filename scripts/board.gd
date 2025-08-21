@@ -15,7 +15,6 @@ func _ready():
 	setup_piles()
 
 	move_child($Background, 0)
-	Game.card_moved_signal.connect(card_moved)
 	Game.drag_start_signal.connect(dragslot)
 	Game.click_empty_stock_signal.connect(on_click_empty_stock)
 	
@@ -82,34 +81,16 @@ func _input(event) -> void:
 #		if event.pressed and event.get_index() == 0:
 #			self.position = event.get_position()
 
-func card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
-	if new_pile is WastePile and new_pile.player == Game.current_player:
-		end_of_turn()
-	elif (
-			piles["stock%d" % Game.current_player].is_empty()
-			and  piles["waste%d" % Game.current_player].is_empty()
-			and  piles["crape%d" % Game.current_player].is_empty()
-		):
-		print("Player %d wins !!!" % Game.current_player)
-
-func end_of_turn():
-	# Check that the crape's top card is visible
-	var crape = piles["crape%d" % Game.current_player]
-	if not crape.is_empty():
-		var top_card = crape.top_card()
-		if not top_card.face_up:
-			top_card.flip()
-
-	Game.switch_player()
-
 ## Empty stock
 
 func on_click_empty_stock():
+	if Game.crapette_mode:
+		return
 	if not piles["waste%d" % Game.current_player].is_empty():
 		flip_waste()
 	else:
 		# End of turn in the rare case of crape not empty
-		end_of_turn()
+		Game.end_of_turn_signal.emit()
 
 func flip_waste():
 	var stock = piles["stock%d" % Game.current_player]
