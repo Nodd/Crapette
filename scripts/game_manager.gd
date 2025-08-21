@@ -2,7 +2,6 @@
 extends Node
 
 # Declare all signals
-signal drag_start_signal(card:Card)
 signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
 signal card_flipped_signal(card: Card)
 signal click_empty_stock_signal()

@@ -14,6 +14,8 @@ var face_down: bool:
 	set(value):
 		face_up = not value
 
+signal drag_started_signal(card: Card)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	name = "card{rank}{suit}{player}".format({
@@ -118,7 +120,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
 	# the card and the card does not receive the event any more.
-	Game.drag_start_signal.emit(self)
+	drag_started_signal.emit(self)
 
 func stop_dragging():
 	# Finish dragging and drop card

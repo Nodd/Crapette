@@ -15,7 +15,6 @@ func _ready():
 	setup_piles()
 
 	move_child($Background, 0)
-	Game.drag_start_signal.connect(dragslot)
 	Game.click_empty_stock_signal.connect(on_click_empty_stock)
 	
 	# TODO: Do it from UI
@@ -55,6 +54,7 @@ func add_pile(pile_script, i, j, side) -> void:
 
 func add_card(card: Card):
 	add_child(card)
+	card.drag_started_signal.connect(dragslot)
 
 ## Input and card movement
 var card_dragging: Card
