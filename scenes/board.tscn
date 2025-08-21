@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://p80gjqrufn0k"]
+[gd_scene load_steps=5 format=3 uid="uid://p80gjqrufn0k"]
 
 [ext_resource type="Script" uid="uid://ihmkebc26aof" path="res://scripts/board.gd" id="1_bw3vb"]
 [ext_resource type="PackedScene" uid="uid://cnulo71aakvx7" path="res://scenes/background.tscn" id="2_tx6nw"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_nglv8"]
+size = Vector2(489, 489)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_tx6nw"]
+size = Vector2(489, 489)
 
 [node name="Board" type="Node2D"]
 z_index = -1
@@ -12,3 +18,19 @@ script = ExtResource("1_bw3vb")
 
 [node name="Background" parent="." instance=ExtResource("2_tx6nw")]
 z_index = -2
+
+[node name="CrapetteButtonP0" type="TextureButton" parent="."]
+visible = false
+offset_left = 1013.0
+offset_top = 1013.0
+offset_right = 1502.0
+offset_bottom = 1502.0
+texture_normal = SubResource("PlaceholderTexture2D_nglv8")
+
+[node name="CrapetteButtonP1" type="TextureButton" parent="."]
+visible = false
+offset_left = -1502.0
+offset_top = -1502.0
+offset_right = -1013.0
+offset_bottom = -1013.0
+texture_normal = SubResource("PlaceholderTexture2D_tx6nw")
