@@ -47,6 +47,10 @@ func board() -> Board:
 
 func add_card(card: Card) -> void:
 	var prev_pile: BasePile = card.pile
+	if prev_pile == self:  # No movement
+		update_top_card_position()
+		return
+
 	if prev_pile:
 		prev_pile.remove_card(card)
 

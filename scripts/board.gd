@@ -16,15 +16,16 @@ func _ready():
 
 	move_child($Background, 0)
 	Game.card_moved_signal.connect(card_moved)
-	Game.card_moved_signal.connect(crapette_register_card_move)
-	Game.card_flipped_signal.connect(crapette_register_card_flip)
-	Game.waste_flipped_signal.connect(crapette_register_waste_flip)
 	Game.drag_start_signal.connect(dragslot)
 	Game.click_empty_stock_signal.connect(on_click_empty_stock)
+	
+	# TODO: Do it from UI
+	new_game()
 
+func new_game():
 	var decks = Decks.new()
 	decks.deal_cards(self)
-	Game.compute_first_player(self)
+	Game.new_game(self)
 
 var pile_crape_scene := preload("res://scenes/piles/crape.tscn")
 var pile_foundation_scene := preload("res://scenes/piles/foundation.tscn")
@@ -118,30 +119,3 @@ func flip_waste():
 		card.flip()
 		stock.add_card(card)
 	Game.waste_flipped_signal.emit(Game.current_player)
-
-## Crapette mode
-
-#There are multiple cases:
-#- if a card is flipped from the stock
-	#- the crape is not face up
-	#- the crape could be placed on the board
-	#- a card on the tableau could go be placed on the foundation
-#- if a card is flipped/moved from the crape
-	#- a card on the tableau could go be placed on the foundation
-
-var crapette_history: Array[CardAction]
-
-func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePile):
-	if new_pile is FoundationPile or prev_pile is BasePlayerPile:
-		crapette_history.clear()
-	crapette_history.append(CardAction.create_move(card, prev_pile, new_pile))
-	print(crapette_history)
-
-func crapette_register_card_flip(card:Card):
-	crapette_history.clear()
-	crapette_history.append(CardAction.create_flip(card))
-	print(crapette_history)
-
-func crapette_register_waste_flip(player: int):
-	crapette_history.append(CardAction.create_flip_waste(player))
-	print(crapette_history)
