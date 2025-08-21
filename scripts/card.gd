@@ -71,8 +71,8 @@ func set_texture() -> void:
 
 func flip() -> void:
 	face_up = not face_up
-	set_texture()
 	Game.card_flipped_signal.emit(self)
+	animate_flip()
 
 ## Card movement
 
@@ -136,14 +136,29 @@ func set_dragged_position(new_position: Vector2) -> void:
 
 func animate_position(new_position: Vector2):
 	var tween = create_tween()
+	tween.tween_property(self, "position", new_position, C.DEFAULT_MOVE_DURATION)
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "position", new_position, C.DEFAULT_MOVE_DURATION)
 	tween.play()
 
 func animate_scale(new_scale: float):
 	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(new_scale, new_scale), C.DEFAULT_MOVE_DURATION)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "scale", Vector2(new_scale, new_scale), C.DEFAULT_MOVE_DURATION)
+	tween.play()
+
+func animate_flip():
+	var tween = create_tween()
+
+	tween.tween_property(self, "scale", Vector2(1, 0), C.DEFAULT_FLIP_DURATION * 2/3)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_callback(self.set_texture)
+
+	tween.chain().tween_property(self, "scale", Vector2(1, 1), C.DEFAULT_FLIP_DURATION * 1/3)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN)
+
 	tween.play()
