@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://ci26himr77ixy"]
+
+[ext_resource type="Script" uid="uid://dtpttv8prm0mi" path="res://Cards/card.gd" id="1_470ht"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_qoa2q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38ll4"]
+size = Vector2(338, 489)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d81rb"]
+size = Vector2(0, 0)
+
+[node name="Card" type="Area2D"]
+script = ExtResource("1_470ht")
+
+[node name="Image" type="Sprite2D" parent="."]
+texture_filter = 6
+texture_repeat = 1
+texture = SubResource("ImageTexture_qoa2q")
+
+[node name="CollisionShape2DMouse" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_38ll4")
+
+[node name="Area2DPile" type="Area2D" parent="."]
+
+[node name="CollisionShape2DPile" type="CollisionShape2D" parent="Area2DPile"]
+shape = SubResource("RectangleShape2D_d81rb")
+debug_color = Color(0.840485, 0.00113319, 0.922062, 0.42)

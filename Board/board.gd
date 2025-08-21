@@ -1,0 +1,101 @@
+extends Node2D
+class_name Board
+
+var piles: Dictionary[String, BasePile] = {}
+
+## Initialization
+
+func _ready():
+	# Needed to have consistent mouse clicks management
+	get_viewport().physics_object_picking_sort = true
+
+	print("BOARD_SIZE:", C.BOARD_SIZE)
+	print("BOARD_RATIO:", C.BOARD_RATIO)
+	$Camera2D.position = Vector2(0, 0)
+	setup_piles()
+
+	move_child($Background, 0)
+	Game.drag_start_signal.connect(dragslot)
+	Game.click_empty_stock_signal.connect(on_click_empty_stock)
+	
+	# TODO: Do it from UI
+	new_game()
+
+func new_game():
+	var decks = Decks.new()
+	decks.deal_cards(self)
+	Game.new_game(self)
+
+const pile_crape_scene := preload("Piles/crape.tscn")
+const pile_foundation_scene := preload("Piles/foundation.tscn")
+const pile_stock_scene := preload("Piles/stock.tscn")
+const pile_tableau_scene := preload("Piles/tableau.tscn")
+const pile_waste_scene := preload("Piles/waste.tscn")
+
+func setup_piles():
+	const signs: Array[int] = [-1, 1]
+	for i in range(C.NB_PLAYERS):
+		var side = signs[i]  # "sign" is alredy defined
+		for j in range(C.NB_SUITS):
+			add_pile(pile_foundation_scene, i, j, side)
+			add_pile(pile_tableau_scene, i, j, side)
+		add_pile(pile_stock_scene, i, 0, side)
+		add_pile(pile_waste_scene, i, 1, side)
+		add_pile(pile_crape_scene, i, 2, side)
+
+func add_pile(pile_type_scene, i, j, side) -> void:
+	var pile = pile_type_scene.instantiate()
+	pile.index = Vector2i(i, j)
+	pile.side = side
+	add_child(pile)
+	piles[pile.name] = pile
+
+func add_card(card: Card):
+	add_child(card)
+
+## Input and card movement
+var card_dragging: Card
+
+func dragslot(card: Card):
+	"""Record the card being moved."""
+	if not card_dragging:  # Don't register card if another one is already registered
+		card_dragging = card
+
+func _input(event) -> void:
+	if card_dragging:
+		# The card movement and finalization are managed at the board level
+		# This is needed because if the cursor moves too fast, it moves out of
+		# the card and the card does not receive the event any more.
+		if event is InputEventMouseMotion:
+			# Dragging continues
+			card_dragging.set_dragged_position(event.position)
+
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			# Finish dragging and drop card
+			card_dragging.stop_dragging()
+			card_dragging = null
+
+#	elif event is InputEventMouseMotion:
+#		# TODO : check if correct on mobile device
+#		if event.pressed and event.get_index() == 0:
+#			self.position = event.get_position()
+
+## Empty stock
+
+func on_click_empty_stock():
+	if Game.crapette_mode:
+		return
+	if not piles["waste%d" % Game.current_player].is_empty:
+		flip_waste()
+	else:
+		# End of turn in the rare case of crape not empty
+		Game.end_of_turn_signal.emit()
+
+func flip_waste():
+	var stock = piles["stock%d" % Game.current_player]
+	var cards = piles["waste%d" % Game.current_player].cards.duplicate()
+	cards.reverse()
+	for card in cards:
+		card.flip()
+		stock.add_card(card)
+	Game.waste_flipped_signal.emit(Game.current_player)

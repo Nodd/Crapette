@@ -62,9 +62,9 @@ func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
 	if new_pile is WastePile and new_pile.player == Game.current_player:
 		end_of_turn_signal.emit()
 	elif (
-			board.piles["stock%d" % current_player].is_empty()
-			and  board.piles["waste%d" % current_player].is_empty()
-			and  board.piles["crape%d" % current_player].is_empty()
+			board.piles["stock%d" % current_player].is_empty
+			and board.piles["waste%d" % current_player].is_empty
+			and board.piles["crape%d" % current_player].is_empty
 		):
 		player_wins_signal.emit(current_player)
 		print("Player %d wins !!!" % current_player)
@@ -76,9 +76,9 @@ func on_end_of_turn():
 
 	# Check that the crape's top card is visible
 	var crape = board.piles["crape%d" % current_player]
-	if not crape.is_empty():
+	if crape.has_cards:
 		var top_card = crape.top_card()
-		if not top_card.face_up:
+		if top_card.face_down:
 			top_card.flip()
 
 	# Switch player
@@ -106,8 +106,8 @@ func toggle_crapette_mode() -> bool:
 #- if a card is flipped/moved from the crape
 	#- a card on the tableau could go be placed on the foundation
 
-var pre_crapette_history: Array[CardAction]
-var post_crapette_history: Array[CardAction]
+var pre_crapette_history: Array[Move]
+var post_crapette_history: Array[Move]
 
 func initialize_history() -> void:
 	"""Initialize history at the start of the game.
@@ -119,7 +119,7 @@ func initialize_history() -> void:
 func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePile) -> void:
 	if prev_pile == new_pile:
 		return
-	var move_action = CardAction.create_move(card, prev_pile, new_pile)
+	var move_action = Move.create_move(card, prev_pile, new_pile)
 	if not Game.crapette_mode:
 		if prev_pile is BasePlayerPile:
 			pre_crapette_history.clear()
@@ -145,7 +145,7 @@ func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePi
 func crapette_register_card_flip(card:Card) -> void:
 	if not crapette_mode:
 		pre_crapette_history.clear()
-		pre_crapette_history.append(CardAction.create_flip(card))
+		pre_crapette_history.append(Move.create_flip(card))
 		print(pre_crapette_history)
 	else:
 		if card.pile is CrapePile and crapette_origin_is_stock():
@@ -161,7 +161,7 @@ func crapette_register_waste_flip(player: int) -> void:
 		push_error("Waste flip should never happen in crapette mode")
 
 	if pre_crapette_history:
-		pre_crapette_history.append(CardAction.create_flip_waste(player))
+		pre_crapette_history.append(Move.create_flip_waste(player))
 	print(pre_crapette_history)
 
 func crapette_origin_is_stock() -> bool:
