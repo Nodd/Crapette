@@ -19,6 +19,8 @@ func _ready():
 	Game.card_moved_signal.connect(crapette_register_card_move)
 	Game.card_flipped_signal.connect(crapette_register_card_flip)
 	Game.waste_flipped_signal.connect(crapette_register_waste_flip)
+	Game.drag_start_signal.connect(dragslot)
+	Game.click_empty_stock_signal.connect(on_click_empty_stock)
 
 	var decks = Decks.new()
 	decks.deal_cards(self)
@@ -38,18 +40,16 @@ func setup_piles():
 		for j in range(C.NB_SUITS):
 			add_pile(pile_foundation_scene, i, j, side)
 			add_pile(pile_tableau_scene, i, j, side)
-		var pile: StockPile = add_pile(pile_stock_scene, i, 0, side)
-		Game.click_empty_stock_signal.connect(on_click_empty_stock)
+		add_pile(pile_stock_scene, i, 0, side)
 		add_pile(pile_waste_scene, i, 1, side)
 		add_pile(pile_crape_scene, i, 2, side)
 
-func add_pile(pile_type_scene, i, j, side) -> BasePile:
+func add_pile(pile_type_scene, i, j, side) -> void:
 	var pile = pile_type_scene.instantiate()
 	pile.index = Vector2i(i, j)
 	pile.side = side
 	add_child(pile)
 	piles[pile.name] = pile
-	return pile
 
 func add_card(card: Card):
 	add_child(card)

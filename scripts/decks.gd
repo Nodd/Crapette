@@ -5,7 +5,7 @@ var card_scene := preload("res://scenes/card.tscn")
 
 func deal_cards(board: Board):
 	for player in range(C.NB_PLAYERS):
-		var deck: Array[Card] = create_deck_for_player(board, player)
+		var deck: Array[Card] = create_deck_for_player(player)
 		var card: Card
 		for i in range(C.NB_SUITS):
 			card = deck.pop_back()
@@ -23,7 +23,7 @@ func deal_cards(board: Board):
 			board.add_card(card)
 			board.piles["stock%d" % player].add_card(card)
 
-func create_deck_for_player(board: Board, player: int) -> Array[Card]:
+func create_deck_for_player(player: int) -> Array[Card]:
 	var cards: Array[Card] = []
 	for suit in C.Suit.values():
 		for rank in range(1, C.NB_RANKS+1):
@@ -31,7 +31,6 @@ func create_deck_for_player(board: Board, player: int) -> Array[Card]:
 			card.player = player
 			card.suit = suit
 			card.rank = rank
-			Game.drag_start_signal.connect(board.dragslot)
 			cards.append(card)
 	cards.shuffle()
 	return cards

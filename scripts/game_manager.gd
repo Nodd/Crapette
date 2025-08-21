@@ -2,11 +2,17 @@
 extends Node
 
 # Declare all signals
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal card_flipped_signal(card: Card)
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal waste_flipped_signal(pile: WastePile)
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal crapette_mode_signal(enable: bool)
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal drag_start_signal(card:Card)
+@warning_ignore("unused_signal")  # NOt emitted in this claso
 signal click_empty_stock_signal()
 
 var current_player = 0
