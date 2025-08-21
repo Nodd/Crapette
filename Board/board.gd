@@ -9,8 +9,6 @@ func _ready():
 	# Needed to have consistent mouse clicks management
 	get_viewport().physics_object_picking_sort = true
 
-	print("BOARD_SIZE:", C.BOARD_SIZE)
-	print("BOARD_RATIO:", C.BOARD_RATIO)
 	$Camera2D.position = Vector2(0, 0)
 	setup_piles()
 

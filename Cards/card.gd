@@ -72,7 +72,7 @@ func set_texture() -> void:
 		texture_path = "res://Textures/Cards/backs/back-red.png"
 	var texture: CompressedTexture2D = load(texture_path)
 	if texture.get_size() != C.CARD_SIZE:
-		print("Incorrect texture size for {}: ({}, {})".format([
+		push_warning("Incorrect texture size for {}: ({}, {})".format([
 			texture_path, texture.get_width(), texture.get_height()])
 		)
 	$Image.texture = texture
