@@ -60,7 +60,7 @@ func add_card(card: Card) -> void:
 		cards[-2].set_enable_mouse(false)
 
 	if prev_pile:
-		get_parent().card_moved_signal.emit(card, prev_pile, self)
+		Game.card_moved_signal.emit(card, prev_pile, self)
 
 func forget_card(card: Card) -> void:
 	cards.erase(card)

@@ -1,4 +1,13 @@
+# Autoloaded as 'Game'
 extends Node
+
+# Declare all signals
+signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
+signal card_flipped_signal(card: Card)
+signal waste_flipped_signal(pile: WastePile)
+signal crapette_mode_signal(enable: bool)
+signal drag_start_signal(card:Card)
+signal click_empty_stock_signal()
 
 var current_player = 0
 var is_crapette_mode = false

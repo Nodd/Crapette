@@ -12,11 +12,11 @@ func _ready():
 	super._ready()
 
 func can_take_card(card: Card) -> bool:
-	if player != GameState.current_player:
+	if player != Game.current_player:
 		return false
 	return super.can_take_card(card)
 
 func can_flip_card(card: Card) -> bool:
-	if player != GameState.current_player:
+	if player != Game.current_player:
 		return false
 	return super.can_flip_card(card)

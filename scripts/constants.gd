@@ -1,3 +1,4 @@
+# Autoloaded as 'C'
 extends Node
 
 enum Suit {spade, diamond, club, heart}  # Also defines the foundation piles order

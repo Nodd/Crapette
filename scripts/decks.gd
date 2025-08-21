@@ -31,7 +31,7 @@ func create_deck_for_player(board: Board, player: int) -> Array[Card]:
 			card.player = player
 			card.suit = suit
 			card.rank = rank
-			card.drag_start_signal.connect(board.dragslot)
+			Game.drag_start_signal.connect(board.dragslot)
 			cards.append(card)
 	cards.shuffle()
 	return cards
@@ -47,4 +47,4 @@ func add_all_cards_for_test(board: Board):
 				card.face_up = false
 				board.piles["stock%d" % player].add_card(card)
 
-				card.drag_start_signal.connect(board.dragslot)
+				Game.drag_start_signal.connect(board.dragslot)

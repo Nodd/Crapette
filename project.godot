@@ -22,7 +22,7 @@ config/icon="uid://c7xkldurm138d"
 [autoload]
 
 C="*res://scripts/constants.gd"
-GameState="*res://scripts/game_state.gd"
+Game="*res://scripts/game_manager.gd"
 
 [display]
 

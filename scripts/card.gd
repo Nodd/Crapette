@@ -1,7 +1,6 @@
 extends Area2D  # We could use KinematicBody2D in the future to have cute animations ?
 class_name Card
 
-signal drag_start_signal(card:Card)
 
 var suit: C.Suit = C.Suit.spade
 var rank := 1
@@ -73,7 +72,7 @@ func set_texture() -> void:
 func flip() -> void:
 	face_up = not face_up
 	set_texture()
-	pile.board().card_flipped_signal.emit(self)
+	Game.card_flipped_signal.emit(self)
 
 ## Card movement
 
@@ -113,7 +112,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	# The card movement and finalization are managed at the board level
 	# This is needed because if the cursor moves too fast, it moves out of
 	# the card and the card does not receive the event any more.
-	drag_start_signal.emit(self)
+	Game.drag_start_signal.emit(self)
 
 func stop_dragging():
 	# Finish dragging and drop card
