@@ -120,7 +120,7 @@ func stop_dragging():
 	dragging = false
 	scale = Vector2(1, 1)
 
-	var target_pile = null
+	var target_pile: BasePile = null
 	for pile_candidate in get_tree().get_nodes_in_group("piles"):
 		if pile_candidate.has_point(global_position):
 			target_pile = pile_candidate
