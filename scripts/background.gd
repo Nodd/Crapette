@@ -22,5 +22,10 @@ func _input_event(viewport, event, _shape_idx):
 		viewport.set_input_as_handled()
 
 func player_changed(player: int):
-	var sign = 2 * player - 1
-	$PlayerTurnSprite.position = Vector2(0, -sign * C.BOARD_SIZE.y / 2)
+	var side = 2 * player - 1
+	
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_EXPO)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property($PlayerTurnSprite, "position", Vector2(0, -side * C.BOARD_SIZE.y / 2), 0.5)
+	tween.play()
