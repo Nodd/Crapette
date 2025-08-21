@@ -67,7 +67,7 @@ func set_texture() -> void:
 		print("Incorrect texture size for {}: ({}, {})".format([
 			texture_path, texture.get_width(), texture.get_height()])
 		)
-	$sprite.texture = texture
+	$Image.texture = texture
 
 func flip() -> void:
 	face_up = not face_up

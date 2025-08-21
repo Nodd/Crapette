@@ -2,18 +2,19 @@
 extends Node
 
 # Declare all signals
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal card_flipped_signal(card: Card)
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal waste_flipped_signal(pile: WastePile)
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal crapette_mode_signal(enable: bool)
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal drag_start_signal(card:Card)
-@warning_ignore("unused_signal")  # NOt emitted in this claso
+@warning_ignore("unused_signal")  # Not emitted in this class
 signal click_empty_stock_signal()
+signal player_changed_signal(player: int)
 
 var current_player = 0
 var is_crapette_mode = false
@@ -37,9 +38,12 @@ func compute_first_player(board: Board):
 	# TODO: Check tableau
 	else:
 		current_player = 0
+	
+	Game.player_changed_signal.emit(current_player)
 
 func switch_player():
 	current_player = 1 if current_player == 0 else 0
+	player_changed_signal.emit(current_player)
 
 func toggle_crapette_mode():
 	is_crapette_mode = not is_crapette_mode

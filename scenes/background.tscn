@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cnulo71aakvx7"]
+[gd_scene load_steps=6 format=3 uid="uid://cnulo71aakvx7"]
 
 [ext_resource type="Texture2D" uid="uid://dki3avwfaj0uj" path="res://assets/png/pocker-background.png" id="1_bkp1e"]
 [ext_resource type="Script" uid="uid://csiak6eyupgm5" path="res://scripts/background.gd" id="1_y0upk"]
@@ -6,13 +6,30 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0upk"]
 size = Vector2(3004, 3004)
 
+[sub_resource type="Gradient" id="Gradient_y0upk"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.498039, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jougr"]
+gradient = SubResource("Gradient_y0upk")
+width = 350
+
 [node name="Background" type="Area2D"]
 script = ExtResource("1_y0upk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_y0upk")
 
 [node name="ImageBackground" type="Sprite2D" parent="."]
 z_index = -2
 scale = Vector2(2.01, 2.01)
 texture = ExtResource("1_bkp1e")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_y0upk")
+[node name="PlayerTurnSprite" type="Sprite2D" parent="."]
+z_index = -1
+rotation = 1.5708
+scale = Vector2(1, 3004)
+texture = SubResource("GradientTexture1D_jougr")
