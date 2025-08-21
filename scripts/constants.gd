@@ -11,15 +11,6 @@ const SUIT_SYMBOL := {
 const NB_SUITS := len(Suit)
 func suit_str(suit: Suit) -> String:
 	return Suit.keys()[suit]
-func same_suit_color(suit: Suit, other: Suit) -> bool:
-	match suit:
-		Suit.club, Suit.spade:
-			return other==Suit.club or other==Suit.spade
-		Suit.diamond, Suit.heart:
-			return other==Suit.diamond or other==Suit.heart
-		_:
-			push_error("Unknown suit ", suit)
-			return false
 
 const NB_RANKS := 13
 const RANK_SYMBOL := [" ", "A", "2", "3", "4", "5", "6", "7", "8", "9", "0", "J", "Q", "K"]
