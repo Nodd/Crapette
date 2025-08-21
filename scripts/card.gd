@@ -134,6 +134,8 @@ func set_dragged_position(new_position: Vector2) -> void:
 	# TODO: Keep the card inside the board
 	position = new_position - grabbed_offset
 
+## Animations
+
 func animate_position(new_position: Vector2):
 	var tween = create_tween()
 	tween.tween_property(self, "position", new_position, C.DEFAULT_MOVE_DURATION)
