@@ -45,5 +45,3 @@ func add_all_cards_for_test(board: Board):
 				card.rank = rank
 				card.face_up = false
 				board.piles["stock%d" % player].add_card(card)
-
-				Game.drag_start_signal.connect(board.dragslot)
