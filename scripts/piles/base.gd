@@ -48,7 +48,7 @@ func board() -> Board:
 func add_card(card: Card) -> void:
 	var prev_pile: BasePile = card.pile
 	if prev_pile:
-		prev_pile.forget_card(card)
+		prev_pile.remove_card(card)
 
 	cards.append(card)
 	card.pile = self
@@ -62,14 +62,11 @@ func add_card(card: Card) -> void:
 	if prev_pile:
 		Game.card_moved_signal.emit(card, prev_pile, self)
 
-func forget_card(card: Card) -> void:
-	cards.erase(card)
-
 func remove_card(card: Card) -> void:
 	cards.erase(card)
 	card.pile = null
-	if card.get_parent() == self:
-		remove_child(card)
+	if len(cards) >= 1:
+		cards[-1].set_enable_mouse(true)
 
 func is_empty() -> bool:
 	return len(cards) == 0
