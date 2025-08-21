@@ -26,25 +26,28 @@ func new_game():
 	decks.deal_cards(self)
 	Game.new_game(self)
 
-const pile_crape_scene := preload("Piles/crape.tscn")
-const pile_foundation_scene := preload("Piles/foundation.tscn")
-const pile_stock_scene := preload("Piles/stock.tscn")
-const pile_tableau_scene := preload("Piles/tableau.tscn")
-const pile_waste_scene := preload("Piles/waste.tscn")
+const pile_base_scene := preload("Piles/base.tscn")
+
+const pile_crape_script := preload("Piles/crape.gd")
+const pile_foundation_script := preload("Piles/foundation.gd")
+const pile_stock_script := preload("Piles/stock.gd")
+const pile_tableau_script := preload("Piles/tableau.gd")
+const pile_waste_script := preload("Piles/waste.gd")
 
 func setup_piles():
 	const signs: Array[int] = [-1, 1]
 	for i in range(C.NB_PLAYERS):
 		var side = signs[i]  # "sign" is alredy defined
 		for j in range(C.NB_SUITS):
-			add_pile(pile_foundation_scene, i, j, side)
-			add_pile(pile_tableau_scene, i, j, side)
-		add_pile(pile_stock_scene, i, 0, side)
-		add_pile(pile_waste_scene, i, 1, side)
-		add_pile(pile_crape_scene, i, 2, side)
+			add_pile(pile_foundation_script, i, j, side)
+			add_pile(pile_tableau_script, i, j, side)
+		add_pile(pile_stock_script, i, 0, side)
+		add_pile(pile_waste_script, i, 1, side)
+		add_pile(pile_crape_script, i, 2, side)
 
-func add_pile(pile_type_scene, i, j, side) -> void:
-	var pile = pile_type_scene.instantiate()
+func add_pile(pile_script, i, j, side) -> void:
+	var pile = pile_base_scene.instantiate()
+	pile.set_script(pile_script)
 	pile.index = Vector2i(i, j)
 	pile.side = side
 	add_child(pile)

@@ -22,7 +22,9 @@ func _to_string() -> String:
 
 func setup_collision():
 	z_index = 1
-	$CollisionShape2D.shape.extents = size / 2
+	var new_shape = RectangleShape2D.new()
+	new_shape.extents = size / 2
+	$CollisionShape2D.shape = new_shape
 
 func get_rect() -> Rect2:
 	return Rect2(
