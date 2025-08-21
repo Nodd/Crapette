@@ -136,26 +136,16 @@ func flip_waste():
 var crapette_history: Array[CardAction]
 
 func crapette_register_card_move(card:Card, prev_pile: BasePile, new_pile:BasePile):
-	var action = CardAction.create_move(card, prev_pile, new_pile)
-	if new_pile is FoundationPile:
-		# Reset history
+	if new_pile is FoundationPile or prev_pile is BasePlayerPile:
 		crapette_history.clear()
-	elif prev_pile is BasePlayerPile:
-		# Restart history
-		crapette_history.clear()
-		crapette_history.append(action)
-	else:
-		# Continue history
-		crapette_history.append(action)
+	crapette_history.append(CardAction.create_move(card, prev_pile, new_pile))
 	print(crapette_history)
 
 func crapette_register_card_flip(card:Card):
-	# Restart history
 	crapette_history.clear()
 	crapette_history.append(CardAction.create_flip(card))
 	print(crapette_history)
 
 func crapette_register_waste_flip(player: int):
-	# Continue history
 	crapette_history.append(CardAction.create_flip_waste(player))
 	print(crapette_history)
