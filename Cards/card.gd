@@ -77,10 +77,10 @@ func set_texture() -> void:
 		)
 	$Image.texture = texture
 
-func flip() -> void:
+func flip(animate_vertically:=true) -> void:
 	face_up = not face_up
 	Game.card_flipped_signal.emit(self)
-	animate_flip()
+	animate_flip(animate_vertically)
 
 ## Card movement
 
@@ -110,9 +110,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	dragging = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
 
-	# Place the card on top
-	# Cards are children bo piles, and piles are children of the board.
-	# The card should already be at the top of its pile.
+	# Place the card on top visually
 	get_parent().move_child(self, -1)
 
 	animate_scale(C.CARD_ZOOM_FACTOR)
@@ -158,10 +156,16 @@ func animate_scale(new_scale: float) -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.play()
 
-func animate_flip() -> void:
+func animate_flip(vertical:=true) -> void:
 	var tween := create_tween()
+	
+	var intermediate: Vector2
+	if vertical:
+		intermediate = Vector2(1, 0)
+	else:
+		intermediate = Vector2(0, 1)
 
-	tween.tween_property(self, "scale", Vector2(1, 0), C.DEFAULT_FLIP_DURATION * 2/3)
+	tween.tween_property(self, "scale", intermediate, C.DEFAULT_FLIP_DURATION * 2/3)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
 

@@ -47,7 +47,7 @@ func has_point(point: Vector2) -> bool:
 func board() -> Board:
 	return self.get_parent()
 
-func add_card(card: Card) -> void:
+func add_card(card: Card, emit:=true) -> void:
 	var prev_pile := card.pile
 	if prev_pile == self:  # No movement
 		update_top_card_position()
@@ -59,13 +59,16 @@ func add_card(card: Card) -> void:
 	cards.append(card)
 	card.pile = self
 	update_top_card_position()
+	
+	# Place the card on top visually
+	get_parent().move_child(card, -1)
 
 	# Only the top card is active
 	card.set_enable_mouse(true)
 	if len(cards) >= 2:
 		cards[-2].set_enable_mouse(false)
 
-	if prev_pile:
+	if emit and prev_pile:
 		Game.card_moved_signal.emit(card, prev_pile, self)
 
 func remove_card(card: Card) -> void:

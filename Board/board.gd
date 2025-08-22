@@ -20,6 +20,8 @@ func _ready() -> void:
 func new_game() -> void:
 	var decks := Decks.new()
 	decks.deal_cards(self)
+	# decks.add_cards_for_test(self)  # FOR DEBUGGING
+
 	Game.new_game(self)
 
 const pile_base_scene := preload("Piles/base.tscn")
@@ -95,16 +97,21 @@ func on_click_empty_stock() -> void:
 
 func flip_waste() -> void:
 	var stock: StockPile = piles["stock%d" % Game.current_player]
-	var cards := piles["waste%d" % Game.current_player].cards
-	for card: Card in cards.slice(len(cards)-1, -1, -1):
-		card.flip()
-		stock.add_card(card)
+	var waste: WastePile = piles["waste%d" % Game.current_player]
+	var cards := waste.cards.duplicate()
+	cards.reverse()
+	for card: Card in cards:
+		# TODO: fix animation where the future top card is seen briefly
+		card.flip(false)
+		stock.add_card(card, false)
 	Game.waste_flipped_signal.emit(Game.current_player)
 
 func unflip_waste() -> void:
+	var stock: StockPile = piles["stock%d" % Game.current_player]
 	var waste: WastePile = piles["waste%d" % Game.current_player]
-	var cards := piles["stock%d" % Game.current_player].cards
-	for card: Card in cards.slice(len(cards)-1, -1, -1):
-		card.flip()
-		waste.add_card(card)
+	var cards := stock.cards.duplicate()
+	cards.reverse()
+	for card: Card in cards:
+		card.flip(false)
+		waste.add_card(card, false)
 	# Don't emit a signal, il's only for crapette mode use
