@@ -2,8 +2,8 @@ class_name Background
 extends Area2D
 
 func _ready() -> void:
-	Game.crapette_mode_enable_signal.connect(set_crapette_background)
-	Game.crapette_mode_disable_signal.connect(set_normal_background)
+	Game.crapette_mode_enabled_signal.connect(set_crapette_background)
+	Game.crapette_mode_disabled_signal.connect(set_normal_background)
 
 ## Crapette
 

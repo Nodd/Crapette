@@ -1,7 +1,7 @@
 extends BasePlayerPile
 class_name StockPile
 
-signal click_empty_stock_signal()
+signal empty_stock_clicked_signal()
 
 func _ready():
 	pile_type = "stock"
@@ -26,7 +26,7 @@ func _input_event(viewport, event, _shape_idx) -> void:
 		and is_empty
 		and player == Game.current_player
 	):
-		click_empty_stock_signal.emit()
+		empty_stock_clicked_signal.emit()
 		viewport.set_input_as_handled()
 	else:
 		super._input_event(viewport, event, _shape_idx)

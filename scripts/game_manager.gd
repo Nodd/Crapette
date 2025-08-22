@@ -5,11 +5,11 @@ extends Node
 signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
 signal card_flipped_signal(card: Card)
 signal waste_flipped_signal(pile: WastePile)
-signal end_of_turn_signal()
+signal turn_ended_signal()
 signal player_changed_signal(player: int)
-signal crapette_mode_enable_signal()
-signal crapette_mode_disable_signal()
-signal player_wins_signal(player: int)
+signal crapette_mode_enabled_signal()
+signal crapette_mode_disabled_signal()
+signal player_won_signal(player: int)
 
 var current_player = 0
 var crapette_mode = false
@@ -17,10 +17,10 @@ var board: Board
 
 func _ready() -> void:
 	card_moved_signal.connect(on_card_moved)
-	end_of_turn_signal.connect(on_end_of_turn)
+	turn_ended_signal.connect(on_end_of_turn)
 	
-	crapette_mode_enable_signal.connect(on_start_crapette_mode)
-	crapette_mode_disable_signal.connect(on_abort_crapette_mode)
+	crapette_mode_enabled_signal.connect(on_start_crapette_mode)
+	crapette_mode_disabled_signal.connect(on_abort_crapette_mode)
 	card_moved_signal.connect(crapette_register_card_move)
 	card_flipped_signal.connect(crapette_register_card_flip)
 	waste_flipped_signal.connect(crapette_register_waste_flip)
@@ -58,13 +58,13 @@ func compute_first_player() -> void:
 
 func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
 	if new_pile is WastePile and new_pile.player == Game.current_player:
-		end_of_turn_signal.emit()
+		turn_ended_signal.emit()
 	elif (
 			board.piles["stock%d" % current_player].is_empty
 			and board.piles["waste%d" % current_player].is_empty
 			and board.piles["crape%d" % current_player].is_empty
 		):
-		player_wins_signal.emit(current_player)
+		player_won_signal.emit(current_player)
 		print("Player %d wins !!!" % current_player)
 
 func on_end_of_turn():
@@ -90,10 +90,10 @@ func toggle_crapette_mode() -> bool:
 		print(pre_crapette_history)
 		if pre_crapette_history:
 			crapette_mode = true
-			crapette_mode_enable_signal.emit()
+			crapette_mode_enabled_signal.emit()
 	else:
 		crapette_mode = false
-		crapette_mode_disable_signal.emit()
+		crapette_mode_disabled_signal.emit()
 	return crapette_mode
 
 #There are multiple cases:

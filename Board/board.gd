@@ -38,7 +38,7 @@ func setup_piles():
 			add_pile(pile_foundation_script, i, j, side)
 			add_pile(pile_tableau_script, i, j, side)
 		var pile: StockPile = add_pile(pile_stock_script, i, 0, side)
-		pile.click_empty_stock_signal.connect(on_click_empty_stock)
+		pile.empty_stock_clicked_signal.connect(on_click_empty_stock)
 		add_pile(pile_waste_script, i, 1, side)
 		add_pile(pile_crape_script, i, 2, side)
 
@@ -91,7 +91,7 @@ func on_click_empty_stock():
 		flip_waste()
 	else:
 		# End of turn in the rare case of crape not empty
-		Game.end_of_turn_signal.emit()
+		Game.turn_ended_signal.emit()
 
 func flip_waste():
 	var stock = piles["stock%d" % Game.current_player]
