@@ -85,8 +85,8 @@ var has_cards: bool:
 func top_card() -> Card:
 	return cards.back() if cards.size() > 0 else null
 
-func card_position(index: int) -> Vector2:
-	return position + Vector2(index * card_offset, 0)
+func card_position(i: int) -> Vector2:
+	return position + Vector2(i * card_offset, 0)
 
 func update_all_cards_position() -> void:
 	for i in range(cards.size()):
