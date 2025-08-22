@@ -15,9 +15,9 @@ func can_take_card(card: Card) -> bool:
 func can_flip_card(card: Card) -> bool:
 	if player != Game.current_player:
 		return false
-	# crapette mode should happend only if crapette history is not empty
-	if (Game.crapette_mode and Game.crapette_origin_is_stock()):
-		return true
+	if Game.crapette_mode:
+		# crapette mode should happend only if crapette history is not empty
+		return Game.crapette_origin_is_stock()
 	return super.can_flip_card(card)
 
 func can_drop_card(card: Card) -> bool:
