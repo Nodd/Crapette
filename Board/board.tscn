@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://p80gjqrufn0k"]
 
 [ext_resource type="Script" uid="uid://ihmkebc26aof" path="res://Board/board.gd" id="1_i5hd8"]
-[ext_resource type="PackedScene" uid="uid://cnulo71aakvx7" path="res://Background/background.tscn" id="2_54u2q"]
+[ext_resource type="PackedScene" uid="uid://cnulo71aakvx7" path="res://Board/Background/background.tscn" id="2_54u2q"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_nglv8"]
 size = Vector2(489, 489)

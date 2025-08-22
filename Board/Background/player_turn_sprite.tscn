@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://b6svrqj5ft0uw"]
 
-[ext_resource type="Script" uid="uid://knsbl2liras" path="res://Background/player_turn_sprite.gd" id="1_igran"]
+[ext_resource type="Script" uid="uid://knsbl2liras" path="res://Board/Background/player_turn_sprite.gd" id="1_igran"]
 
 [sub_resource type="Gradient" id="Gradient_y0upk"]
 interpolation_mode = 2

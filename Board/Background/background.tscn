@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://cnulo71aakvx7"]
 
 [ext_resource type="Texture2D" uid="uid://dki3avwfaj0uj" path="res://Textures/Backgrounds/background.png" id="1_bkp1e"]
-[ext_resource type="Script" uid="uid://csiak6eyupgm5" path="res://Background/background.gd" id="1_y0upk"]
-[ext_resource type="PackedScene" uid="uid://b6svrqj5ft0uw" path="res://Background/player_turn_sprite.tscn" id="3_msi1s"]
+[ext_resource type="Script" uid="uid://csiak6eyupgm5" path="res://Board/Background/background.gd" id="1_y0upk"]
+[ext_resource type="PackedScene" uid="uid://b6svrqj5ft0uw" path="res://Board/Background/player_turn_sprite.tscn" id="3_msi1s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0upk"]
 size = Vector2(3004, 3004)
