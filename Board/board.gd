@@ -63,7 +63,7 @@ func dragslot(card: Card):
 	if not card_dragging:  # Don't register card if another one is already registered
 		card_dragging = card
 
-func _input(event) -> void:
+func _input(event:InputEvent) -> void:
 	if card_dragging:
 		# The card movement and finalization are managed at the board level
 		# This is needed because if the cursor moves too fast, it moves out of
@@ -94,10 +94,17 @@ func on_click_empty_stock():
 		Game.end_of_turn()
 
 func flip_waste():
-	var stock = piles["stock%d" % Game.current_player]
-	var cards = piles["waste%d" % Game.current_player].cards.duplicate()
-	cards.reverse()
-	for card in cards:
+	var stock:StockPile = piles["stock%d" % Game.current_player]
+	var cards:Array[Card] = piles["waste%d" % Game.current_player].cards
+	for card:Card in cards.slice(len(cards)-1, -1, -1):
 		card.flip()
 		stock.add_card(card)
 	Game.waste_flipped_signal.emit(Game.current_player)
+
+func unflip_waste():
+	var waste:WastePile = piles["waste%d" % Game.current_player]
+	var cards:Array[Card] = piles["stock%d" % Game.current_player].cards
+	for card:Card in cards.slice(len(cards)-1, -1, -1):
+		card.flip()
+		waste.add_card(card)
+	# Don't emit a signal, il's only for crapette mode use

@@ -68,11 +68,11 @@ func apply(board: Board):
 		MoveType.MOVE:
 			board.piles[target_pile_id].add_card(get_card_from_id(board))
 		MoveType.FLIP:
-			push_error("A flip should never be reversed")
+			push_error("A flip should never be reversed, so never applied either")
 		MoveType.WASTE_FLIP:
-			push_error("A waste flip should never be reversed")
+			board.flip_waste()
 
-func apply_reverse(board):
+func apply_reverse(board:Board):
 	"""Apply the reverse move to the board.
 	
 	Useful to revert a move.
@@ -83,4 +83,4 @@ func apply_reverse(board):
 		MoveType.FLIP:
 			push_error("A flip should never be reversed")
 		MoveType.WASTE_FLIP:
-			push_error("A waste flip should never be reversed")
+			board.unflip_waste()

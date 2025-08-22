@@ -232,4 +232,12 @@ func check_crapette_mode_valid(move: Move) -> void:
 func validate_crapette_mode() -> void:
 	crapette_mode = false
 	crapette_mode_validated_signal.emit()
+	
+	# If the waste was flipped during the history, that means that there is
+	# no cards in the waste anymore, so let's re-add them.
+	for move in pre_crapette_history:
+		if move.type == Move.MoveType.WASTE_FLIP:
+			board.unflip_waste()
+			break
+	
 	end_of_turn()
