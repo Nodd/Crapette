@@ -87,7 +87,7 @@ func _input(event: InputEvent) -> void:
 func on_click_empty_stock() -> void:
 	if Game.crapette_mode:
 		return
-	if not piles["waste%d" % Game.current_player].is_empty:
+	if piles["waste%d" % Game.current_player].has_cards:
 		flip_waste()
 	else:
 		# End of turn in the rare case of crape not empty
