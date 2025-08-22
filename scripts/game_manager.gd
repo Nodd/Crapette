@@ -29,7 +29,8 @@ func _ready() -> void:
 func new_game(board_: Board) -> void:
 	self.board = board_
 	turn_ending = false
-	initialize_history()
+	aborting_crapette_mode = false
+	clear_crapette_history()
 	compute_first_player()
 
 func compute_first_player() -> void:
@@ -73,8 +74,7 @@ func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
 func end_of_turn():
 	turn_ending = true
 
-	crapette_origin_move = null
-	pre_crapette_history.clear()
+	clear_crapette_history()
 
 	# Check that the crape's top card is visible
 	var crape = board.piles["crape%d" % current_player]
@@ -122,11 +122,7 @@ var pre_crapette_history: Array[Move]
 var post_crapette_history: Array[Move]
 var aborting_crapette_mode: bool = false
 
-func initialize_history() -> void:
-	"""Initialize history at the start of the game.
-	
-	At first it's not possible to raise a Crapette.
-	"""
+func clear_crapette_history() -> void:
 	crapette_origin_move = null
 	pre_crapette_history.clear()
 
@@ -136,20 +132,17 @@ func crapette_register_card_move(card:Card, prev_pile:BasePile, new_pile:BasePil
 	var move_action = Move.create_move(card, prev_pile, new_pile)
 	if not crapette_mode:
 		if prev_pile is BasePlayerPile:
-			pre_crapette_history.clear()
+			clear_crapette_history()
 			if not (  # Check that it's not the end of the turn
 				prev_pile is StockPile
 				and new_pile is WastePile
 				and prev_pile.player == new_pile.player
 			):
 				crapette_origin_move = move_action
-			else:
-				crapette_origin_move = null
 
 		# prev_pile is now always a TableauPile
 		elif new_pile is FoundationPile:
-			crapette_origin_move = null
-			pre_crapette_history.clear()
+			clear_crapette_history()
 
 		# From TableauPile to opponent PlayerPile
 		elif new_pile is BasePlayerPile:
