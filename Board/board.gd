@@ -91,7 +91,7 @@ func on_click_empty_stock():
 		flip_waste()
 	else:
 		# End of turn in the rare case of crape not empty
-		Game.turn_ended_signal.emit()
+		Game.end_of_turn()
 
 func flip_waste():
 	var stock = piles["stock%d" % Game.current_player]
