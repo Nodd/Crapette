@@ -71,7 +71,6 @@ func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
 		print("Player %d wins !!!" % current_player)
 
 func end_of_turn():
-	print("on_end_of_turn")
 	turn_ending = true
 
 	crapette_origin_move = null
@@ -92,9 +91,7 @@ func end_of_turn():
 			board.piles["waste%d" % current_player].add_card(top_card)
 
 	# Switch player
-	print(current_player)
 	current_player = 1 if current_player == 0 else 0
-	print(current_player)
 	player_changed_signal.emit(current_player)
 	turn_ending = false
 
@@ -102,7 +99,6 @@ func end_of_turn():
 
 func toggle_crapette_mode() -> bool:
 	if not crapette_mode:
-		print(crapette_origin_move)
 		if crapette_origin_move:
 			crapette_mode = true
 			crapette_mode_enabled_signal.emit()
@@ -149,7 +145,7 @@ func crapette_register_card_move(card:Card, prev_pile:BasePile, new_pile:BasePil
 				crapette_origin_move = move_action
 			else:
 				crapette_origin_move = null
-		
+
 		# prev_pile is now always a TableauPile
 		elif new_pile is FoundationPile:
 			crapette_origin_move = null
@@ -159,14 +155,12 @@ func crapette_register_card_move(card:Card, prev_pile:BasePile, new_pile:BasePil
 		elif new_pile is BasePlayerPile:
 			if crapette_origin_move:
 				pre_crapette_history.append(move_action)
-		
+
 		# From TableauPile to TableauPile
 		else:
 			if pre_crapette_history:
 				pre_crapette_history.append(move_action)
-			
-		print(crapette_origin_move)
-		print(pre_crapette_history)
+
 	elif not aborting_crapette_mode:
 		post_crapette_history.append(move_action)
 		check_crapette_mode_valid(move_action)
@@ -176,8 +170,6 @@ func crapette_register_card_flip(card:Card) -> void:
 	if not crapette_mode:
 		crapette_origin_move = flip_action
 		pre_crapette_history.clear()
-		print(crapette_origin_move)
-		print(pre_crapette_history)
 	else:
 		check_crapette_mode_valid(flip_action)
 
@@ -187,7 +179,6 @@ func crapette_register_waste_flip(player:int) -> void:
 
 	if pre_crapette_history:
 		pre_crapette_history.append(Move.create_flip_waste(player))
-	print(pre_crapette_history)
 
 func crapette_origin_is_stock() -> bool:
 	if not crapette_origin_move or not crapette_mode:
@@ -203,7 +194,6 @@ func crapette_origin_is_player_pile() -> bool:
 	)
 
 func on_start_crapette_mode() -> void:
-	print("start_crapette_mode")
 	# Revert all recorded moves
 	for move in pre_crapette_history.slice(-1, -1, -1):
 		move.apply_reverse(board)
@@ -213,7 +203,6 @@ func on_start_crapette_mode() -> void:
 		crapette_origin_move.apply_reverse(board)
 
 func on_abort_crapette_mode() -> void:
-	print("abort_crapette_mode")
 	aborting_crapette_mode = true
 
 	# Revert actions taken during crapette and clear corresponding history
@@ -233,14 +222,7 @@ func on_abort_crapette_mode() -> void:
 	aborting_crapette_mode = false
 
 func check_crapette_mode_valid(move: Move) -> void:
-	print("check_crapette_mode_valid")
 	if move.type == Move.MoveType.MOVE:
-		print(crapette_origin_move)
-		print(move)
-		print(crapette_origin_is_stock())
-		print(move.source_is_crape())
-		print(crapette_origin_is_player_pile())
-		print(move.target_is_foundation())
 		if crapette_origin_is_stock() and move.source_is_crape():
 			validate_crapette_mode()
 		elif crapette_origin_is_player_pile() and move.target_is_foundation():
@@ -255,7 +237,6 @@ func check_crapette_mode_valid(move: Move) -> void:
 			)
 
 func validate_crapette_mode() -> void:
-	print("validate_crapette_mode")
 	crapette_mode = false
 	crapette_mode_validated_signal.emit()
 	end_of_turn()
