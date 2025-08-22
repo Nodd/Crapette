@@ -4,7 +4,6 @@ extends Node
 # Declare all signals
 signal card_moved_signal(card: Card, prev_pile: BasePile, new_pile: BasePile)
 signal card_flipped_signal(card: Card)
-signal click_empty_stock_signal()
 signal waste_flipped_signal(pile: WastePile)
 signal end_of_turn_signal()
 signal player_changed_signal(player: int)

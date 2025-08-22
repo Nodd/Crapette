@@ -13,7 +13,6 @@ func _ready():
 	setup_piles()
 
 	move_child($Background, 0)
-	Game.click_empty_stock_signal.connect(on_click_empty_stock)
 	
 	# TODO: Do it from UI
 	new_game()
@@ -38,17 +37,19 @@ func setup_piles():
 		for j in range(C.NB_SUITS):
 			add_pile(pile_foundation_script, i, j, side)
 			add_pile(pile_tableau_script, i, j, side)
-		add_pile(pile_stock_script, i, 0, side)
+		var pile: StockPile = add_pile(pile_stock_script, i, 0, side)
+		pile.click_empty_stock_signal.connect(on_click_empty_stock)
 		add_pile(pile_waste_script, i, 1, side)
 		add_pile(pile_crape_script, i, 2, side)
 
-func add_pile(pile_script, i, j, side) -> void:
+func add_pile(pile_script, i, j, side) -> BasePile:
 	var pile = pile_base_scene.instantiate()
 	pile.set_script(pile_script)
 	pile.index = Vector2i(i, j)
 	pile.side = side
 	add_child(pile)
 	piles[pile.name] = pile
+	return pile
 
 func add_card(card: Card):
 	add_child(card)
