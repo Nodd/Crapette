@@ -5,7 +5,7 @@ class_name Card
 var suit: C.Suit
 var rank: int
 var player: int
-var face_up: bool = false
+var face_up := false
 var pile: BasePile
 
 var face_down: bool:
@@ -27,12 +27,12 @@ func _ready() -> void:
 	set_texture()
 	setup_collision()
 
-func setup_collision():
+func setup_collision() -> void:
 	z_index = 2
 	$CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
 	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
 
-func set_enable_mouse(enable: bool):
+func set_enable_mouse(enable: bool) -> void:
 	set_pickable(enable)
 
 func _to_string() -> String:
@@ -43,10 +43,10 @@ func _to_string() -> String:
 		"up":"🃟" if face_up else "🂠"
 	})
 
-func is_same_suit_above_or_below(other: Card):
+func is_same_suit_above_or_below(other: Card) -> bool:
 	return self.suit == other.suit and (self.rank == other.rank-1 or self.rank == other.rank+1)
 
-func is_other_color_below(other: Card):
+func is_other_color_below(other: Card) -> bool:
 	if rank != other.rank-1:
 		return false
 	match other.suit:
@@ -87,7 +87,7 @@ func flip() -> void:
 var dragging := false
 var grabbed_offset := Vector2(0, 0)
 
-func _input_event(viewport, event, _shape_idx) -> void:
+func _input_event(viewport: Viewport, event:InputEvent, _shape_idx:int) -> void:
 	if dragging:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -122,7 +122,7 @@ func start_dragging(event: InputEventMouseButton) -> void:
 	# the card and the card does not receive the event any more.
 	drag_started_signal.emit(self)
 
-func stop_dragging():
+func stop_dragging() -> void:
 	# Finish dragging and drop card
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	dragging = false
@@ -144,22 +144,22 @@ func set_dragged_position(new_position: Vector2) -> void:
 
 ## Animations
 
-func animate_position(new_position: Vector2):
-	var tween = create_tween()
+func animate_position(new_position: Vector2) -> void:
+	var tween := create_tween()
 	tween.tween_property(self, "position", new_position, C.DEFAULT_MOVE_DURATION)
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.play()
 
-func animate_scale(new_scale: float):
-	var tween = create_tween()
+func animate_scale(new_scale: float) -> void:
+	var tween := create_tween()
 	tween.tween_property(self, "scale", Vector2(new_scale, new_scale), C.DEFAULT_MOVE_DURATION)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.play()
 
-func animate_flip():
-	var tween = create_tween()
+func animate_flip() -> void:
+	var tween := create_tween()
 
 	tween.tween_property(self, "scale", Vector2(1, 0), C.DEFAULT_FLIP_DURATION * 2/3)
 	tween.set_trans(Tween.TRANS_SINE)

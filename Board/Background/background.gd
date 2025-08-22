@@ -17,7 +17,7 @@ func set_normal_background() -> void:
 func set_crapette_background() -> void:
 	$ImageBackground.texture = texture_background_crapette
 
-func _input_event(viewport, event, _shape_idx) -> void:
+func _input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		Game.toggle_crapette_mode()
 		viewport.set_input_as_handled()

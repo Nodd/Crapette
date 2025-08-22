@@ -3,7 +3,7 @@ class_name FoundationPile
 
 var suit: C.Suit
 
-func _ready():
+func _ready() -> void:
 	pile_type = "foundation"
 	name = "foundation%d%d" % [index.x, index.y]
 	position = Vector2(
@@ -17,8 +17,8 @@ func _ready():
 	set_texture()
 
 func set_texture() -> void:
-	var texture_path = "res://Textures/Suits/{suit}.png".format({"suit":C.suit_str(suit)})
-	var sprite = Sprite2D.new()
+	var texture_path := "res://Textures/Suits/{suit}.png".format({"suit":C.suit_str(suit)})
+	var sprite := Sprite2D.new()
 	sprite.texture = load(texture_path)
 	add_child(sprite)
 

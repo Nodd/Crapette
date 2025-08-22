@@ -2,9 +2,9 @@ extends Area2D
 class_name BasePile
 
 var cards: Array[Card] = []
-var pile_type: String = "foundation"   # "tableau", "stock", "waste", "crapette"
+var pile_type: String  # "foundation", "tableau", "stock", "waste", "crapette"
 var index: Vector2i
-var card_offset: float = 0  # Offset between cards
+var card_offset := 0.0  # Offset position between cards
 var size: Vector2 = C.CARD_SIZE
 var side: int
 var rect: Rect2
@@ -20,9 +20,9 @@ func _to_string() -> String:
 		"i1":index.y,
 	})
 
-func setup_collision():
+func setup_collision() -> void:
 	z_index = 1
-	var new_shape = RectangleShape2D.new()
+	var new_shape := RectangleShape2D.new()
 	new_shape.extents = size / 2
 	$CollisionShape2D.shape = new_shape
 
@@ -32,7 +32,7 @@ func get_rect() -> Rect2:
 		$CollisionShape2D.shape.size
 	)
 
-func _input_event(viewport, event, _shape_idx) -> void:
+func _input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	# Ignore inputs by default
 	if (
 		event is InputEventMouseButton
@@ -48,7 +48,7 @@ func board() -> Board:
 	return self.get_parent()
 
 func add_card(card: Card) -> void:
-	var prev_pile: BasePile = card.pile
+	var prev_pile := card.pile
 	if prev_pile == self:  # No movement
 		update_top_card_position()
 		return
@@ -85,8 +85,8 @@ var has_cards: bool:
 func top_card() -> Card:
 	return cards.back() if cards.size() > 0 else null
 
-func card_position(i: int) -> Vector2:
-	return position + Vector2(i*card_offset, 0)
+func card_position(index: int) -> Vector2:
+	return position + Vector2(index * card_offset, 0)
 
 func update_all_cards_position() -> void:
 	for i in range(cards.size()):
@@ -105,5 +105,5 @@ func can_drop_card(_card: Card) -> bool:
 	push_error("'can_drop_card' method has to be reimplemented")
 	return false
 
-#func highlight(active: bool):
+#func highlight(active: bool) -> void:
 	#$Sprite2D.modulate = Color(1, 1, 1, 0.5) if active else Color(1, 1, 1, 1)

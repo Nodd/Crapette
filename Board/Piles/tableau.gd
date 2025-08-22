@@ -1,7 +1,7 @@
 extends BasePile
 class_name TableauPile
 
-func _ready():
+func _ready() -> void:
 	pile_type = "tableau"
 	name = "tableau%d%d" % [index.x, index.y]
 	position = Vector2(  # Position of the first card
@@ -14,7 +14,7 @@ func _ready():
 
 	super._ready()
 
-func setup_collision():
+func setup_collision() -> void:
 	super.setup_collision()
 	$CollisionShape2D.position = Vector2(
 		0.5*side*(C.NB_RANKS-1)*C.TABLEAU_PILE_OFFSET,

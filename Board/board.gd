@@ -5,7 +5,7 @@ var piles: Dictionary[String, BasePile] = {}
 
 ## Initialization
 
-func _ready():
+func _ready() -> void:
 	# Needed to have consistent mouse clicks management
 	get_viewport().physics_object_picking_sort = true
 
@@ -17,8 +17,8 @@ func _ready():
 	# TODO: Do it from UI
 	new_game()
 
-func new_game():
-	var decks = Decks.new()
+func new_game() -> void:
+	var decks := Decks.new()
 	decks.deal_cards(self)
 	Game.new_game(self)
 
@@ -30,10 +30,10 @@ const pile_stock_script := preload("Piles/stock.gd")
 const pile_tableau_script := preload("Piles/tableau.gd")
 const pile_waste_script := preload("Piles/waste.gd")
 
-func setup_piles():
+func setup_piles() -> void:
 	const signs: Array[int] = [-1, 1]
 	for i in range(C.NB_PLAYERS):
-		var side = signs[i]  # "sign" is alredy defined
+		var side := signs[i]  # "sign" is alredy defined
 		for j in range(C.NB_SUITS):
 			add_pile(pile_foundation_script, i, j, side)
 			add_pile(pile_tableau_script, i, j, side)
@@ -42,8 +42,8 @@ func setup_piles():
 		add_pile(pile_waste_script, i, 1, side)
 		add_pile(pile_crape_script, i, 2, side)
 
-func add_pile(pile_script, i, j, side) -> BasePile:
-	var pile = pile_base_scene.instantiate()
+func add_pile(pile_script: GDScript, i:int, j:int, side:int) -> BasePile:
+	var pile: BasePile = pile_base_scene.instantiate()
 	pile.set_script(pile_script)
 	pile.index = Vector2i(i, j)
 	pile.side = side
@@ -51,19 +51,19 @@ func add_pile(pile_script, i, j, side) -> BasePile:
 	piles[pile.name] = pile
 	return pile
 
-func add_card(card: Card):
+func add_card(card: Card) -> void:
 	add_child(card)
 	card.drag_started_signal.connect(dragslot)
 
 ## Input and card movement
 var card_dragging: Card
 
-func dragslot(card: Card):
+func dragslot(card: Card) -> void:
 	"""Record the card being moved."""
 	if not card_dragging:  # Don't register card if another one is already registered
 		card_dragging = card
 
-func _input(event:InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if card_dragging:
 		# The card movement and finalization are managed at the board level
 		# This is needed because if the cursor moves too fast, it moves out of
@@ -84,7 +84,7 @@ func _input(event:InputEvent) -> void:
 
 ## Empty stock
 
-func on_click_empty_stock():
+func on_click_empty_stock() -> void:
 	if Game.crapette_mode:
 		return
 	if not piles["waste%d" % Game.current_player].is_empty:
@@ -93,18 +93,18 @@ func on_click_empty_stock():
 		# End of turn in the rare case of crape not empty
 		Game.end_of_turn()
 
-func flip_waste():
-	var stock:StockPile = piles["stock%d" % Game.current_player]
-	var cards:Array[Card] = piles["waste%d" % Game.current_player].cards
-	for card:Card in cards.slice(len(cards)-1, -1, -1):
+func flip_waste() -> void:
+	var stock: StockPile = piles["stock%d" % Game.current_player]
+	var cards := piles["waste%d" % Game.current_player].cards
+	for card: Card in cards.slice(len(cards)-1, -1, -1):
 		card.flip()
 		stock.add_card(card)
 	Game.waste_flipped_signal.emit(Game.current_player)
 
-func unflip_waste():
-	var waste:WastePile = piles["waste%d" % Game.current_player]
-	var cards:Array[Card] = piles["stock%d" % Game.current_player].cards
-	for card:Card in cards.slice(len(cards)-1, -1, -1):
+func unflip_waste() -> void:
+	var waste: WastePile = piles["waste%d" % Game.current_player]
+	var cards := piles["stock%d" % Game.current_player].cards
+	for card: Card in cards.slice(len(cards)-1, -1, -1):
 		card.flip()
 		waste.add_card(card)
 	# Don't emit a signal, il's only for crapette mode use

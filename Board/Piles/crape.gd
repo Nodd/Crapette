@@ -1,7 +1,7 @@
 extends BasePlayerPile
 class_name CrapePile
 
-func _ready():
+func _ready() -> void:
 	pile_type = "crape"
 	card_offset = -side * C.PLAYER_PILE_OFFSET
 

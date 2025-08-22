@@ -11,8 +11,8 @@ signal crapette_mode_aborted_signal()
 signal crapette_mode_validated_signal()
 signal player_won_signal(player: int)
 
-var current_player = 0
-var crapette_mode = false
+var current_player := 0
+var crapette_mode := false
 var board: Board
 
 func _ready() -> void:
@@ -34,8 +34,8 @@ func new_game(board_: Board) -> void:
 	compute_first_player()
 
 func compute_first_player() -> void:
-	var top_crape_p0 = board.piles["crape0"].top_card()
-	var top_crape_p1 = board.piles["crape1"].top_card()
+	var top_crape_p0 := board.piles["crape0"].top_card()
+	var top_crape_p1 := board.piles["crape1"].top_card()
 
 	# Check crape rank first
 	if top_crape_p0.rank > top_crape_p1.rank:
@@ -57,9 +57,9 @@ func compute_first_player() -> void:
 
 ## During game
 
-var turn_ending: bool = false
+var turn_ending := false
 
-func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
+func on_card_moved(_card: Card, _prev_pile: BasePile, new_pile: BasePile) -> void:
 	if new_pile is WastePile and new_pile.player == current_player:
 		if not turn_ending:
 			end_of_turn()
@@ -71,22 +71,22 @@ func on_card_moved(_card:Card, _prev_pile: BasePile, new_pile:BasePile):
 		player_won_signal.emit(current_player)
 		print("Player %d wins !!!" % current_player)
 
-func end_of_turn():
+func end_of_turn() -> void:
 	turn_ending = true
 
 	clear_crapette_history()
 
 	# Check that the crape's top card is visible
-	var crape = board.piles["crape%d" % current_player]
+	var crape := board.piles["crape%d" % current_player]
 	if crape.has_cards:
-		var top_card = crape.top_card()
+		var top_card := crape.top_card()
 		if top_card.face_down:
 			top_card.flip()
 
 	# Put the stock's top card to waste if it is visible
-	var stock = board.piles["stock%d" % current_player]
+	var stock := board.piles["stock%d" % current_player]
 	if stock.has_cards:
-		var top_card = stock.top_card()
+		var top_card := stock.top_card()
 		if top_card.face_up:
 			board.piles["waste%d" % current_player].add_card(top_card)
 
@@ -120,16 +120,16 @@ func toggle_crapette_mode() -> bool:
 var crapette_origin_move: Move = null
 var pre_crapette_history: Array[Move]
 var post_crapette_history: Array[Move]
-var aborting_crapette_mode: bool = false
+var aborting_crapette_mode := false
 
 func clear_crapette_history() -> void:
 	crapette_origin_move = null
 	pre_crapette_history.clear()
 
-func crapette_register_card_move(card:Card, prev_pile:BasePile, new_pile:BasePile) -> void:
+func crapette_register_card_move(card: Card, prev_pile: BasePile, new_pile: BasePile) -> void:
 	if prev_pile == new_pile:
 		return
-	var move_action = Move.create_move(card, prev_pile, new_pile)
+	var move_action := Move.create_move(card, prev_pile, new_pile)
 	if not crapette_mode:
 		if prev_pile is BasePlayerPile:
 			clear_crapette_history()
@@ -158,15 +158,15 @@ func crapette_register_card_move(card:Card, prev_pile:BasePile, new_pile:BasePil
 		post_crapette_history.append(move_action)
 		check_crapette_mode_valid(move_action)
 
-func crapette_register_card_flip(card:Card) -> void:
-	var flip_action = Move.create_flip(card)
+func crapette_register_card_flip(card: Card) -> void:
+	var flip_action := Move.create_flip(card)
 	if not crapette_mode:
 		crapette_origin_move = flip_action
 		pre_crapette_history.clear()
 	else:
 		check_crapette_mode_valid(flip_action)
 
-func crapette_register_waste_flip(player:int) -> void:
+func crapette_register_waste_flip(player: int) -> void:
 	if crapette_mode:
 		push_error("Waste flip should never happen in crapette mode")
 

@@ -3,7 +3,7 @@ class_name BasePlayerPile
 
 var player: int
 
-func _ready():
+func _ready() -> void:
 	player = index.x
 	name = "%s%d" % [pile_type, index.x]
 	position = Vector2(

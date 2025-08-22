@@ -8,24 +8,24 @@ var card_id: String
 var source_pile_id: String
 var target_pile_id: String
 
-static func create_move(card: Card, source_pile: BasePile, target_pile: BasePile):
-	var action = new()
+static func create_move(card: Card, source_pile: BasePile, target_pile: BasePile) -> Move:
+	var action := new()
 	action.type = MoveType.MOVE
 	action.card_id = card.name
 	action.source_pile_id = source_pile.name
 	action.target_pile_id = target_pile.name
 	return action
 
-static func create_flip(card: Card):
-	var action = new()
+static func create_flip(card: Card) -> Move:
+	var action := new()
 	action.type = MoveType.FLIP
 	action.card_id = card.name
 	action.source_pile_id = card.pile.name
 	action.target_pile_id = card.pile.name
 	return action
 
-static func create_flip_waste(player: int):
-	var action = new()
+static func create_flip_waste(player: int) -> Move:
+	var action := new()
 	action.type = MoveType.WASTE_FLIP
 	action.card_id = ""
 	action.source_pile_id = "waste%d" % player  # TODO: robustify
@@ -59,7 +59,7 @@ func source_is_crape() -> bool:
 func target_is_foundation() -> bool:
 	return target_pile_id.begins_with("foundation")
 
-func apply(board: Board):
+func apply(board: Board) -> void:
 	"""Apply the move to the board.
 	
 	Useful to reapply a move that has been reverted.
@@ -72,7 +72,7 @@ func apply(board: Board):
 		MoveType.WASTE_FLIP:
 			board.flip_waste()
 
-func apply_reverse(board:Board):
+func apply_reverse(board: Board) -> void:
 	"""Apply the reverse move to the board.
 	
 	Useful to revert a move.
