@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6svrqj5ft0uw"]
+
+[ext_resource type="Script" uid="uid://knsbl2liras" path="res://Background/player_turn_sprite.gd" id="1_igran"]
+
+[sub_resource type="Gradient" id="Gradient_y0upk"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.498039, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jougr"]
+gradient = SubResource("Gradient_y0upk")
+width = 350
+
+[node name="PlayerTurnSprite" type="Sprite2D"]
+z_index = -1
+rotation = 1.5708
+scale = Vector2(1, 3004)
+texture = SubResource("GradientTexture1D_jougr")
+script = ExtResource("1_igran")
