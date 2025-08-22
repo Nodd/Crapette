@@ -75,6 +75,7 @@ func end_of_turn() -> void:
 	turn_ending = true
 
 	clear_crapette_history()
+	post_crapette_history.clear()
 
 	# Check that the crape's top card is visible
 	var crape := board.piles["crape%d" % current_player]
