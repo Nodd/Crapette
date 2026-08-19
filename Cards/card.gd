@@ -158,7 +158,7 @@ func animate_scale(new_scale: float) -> void:
 
 func animate_flip(vertical:=true) -> void:
 	var tween := create_tween()
-	
+
 	var intermediate: Vector2
 	if vertical:
 		intermediate = Vector2(1, 0)
