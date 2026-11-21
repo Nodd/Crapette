@@ -13,7 +13,7 @@ func _ready() -> void:
 	setup_piles()
 
 	move_child($Background, 0)
-	
+
 	# TODO: Do it from UI
 	new_game()
 

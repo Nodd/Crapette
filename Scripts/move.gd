@@ -61,7 +61,7 @@ func target_is_foundation() -> bool:
 
 func apply(board: Board) -> void:
 	"""Apply the move to the board.
-	
+
 	Useful to reapply a move that has been reverted.
 	"""
 	match type:
@@ -74,7 +74,7 @@ func apply(board: Board) -> void:
 
 func apply_reverse(board: Board) -> void:
 	"""Apply the reverse move to the board.
-	
+
 	Useful to revert a move.
 	"""
 	match type:
