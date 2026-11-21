@@ -29,7 +29,7 @@ func _ready() -> void:
 
 func setup_collision() -> void:
 	z_index = 2
-	$CollisionShape2DMouse.shape.extents = C.CARD_SIZE / 2
+	$CollisionShape2DMouse.shape.size = C.CARD_SIZE
 	# $Area2DPile/CollisionShape2DPile.shape is already defined in the scene
 
 func set_enable_mouse(enable: bool) -> void:

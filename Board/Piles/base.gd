@@ -23,7 +23,7 @@ func _to_string() -> String:
 func setup_collision() -> void:
 	z_index = 1
 	var new_shape := RectangleShape2D.new()
-	new_shape.extents = size / 2
+	new_shape.size = size
 	$CollisionShape2D.shape = new_shape
 
 func get_rect() -> Rect2:
@@ -59,7 +59,7 @@ func add_card(card: Card, emit:=true) -> void:
 	cards.append(card)
 	card.pile = self
 	update_top_card_position()
-	
+
 	# Place the card on top visually
 	get_parent().move_child(card, -1)
 
