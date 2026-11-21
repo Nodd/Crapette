@@ -193,7 +193,9 @@ func crapette_origin_is_player_pile() -> bool:
 
 func on_start_crapette_mode() -> void:
 	# Revert all recorded moves
-	for move in pre_crapette_history.slice(-1, -1, -1):
+	var history_reversed = pre_crapette_history.duplicate()
+	history_reversed.reverse()
+	for move in history_reversed:
 		move.apply_reverse(board)
 
 	# Revert origin move if it's a MOVE and not a FLIP
