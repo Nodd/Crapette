@@ -27,10 +27,14 @@ func _ready() -> void:
 ## New game
 
 func new_game(board_: Board) -> void:
-	self.board = board_
+	# Reset status
 	turn_ending = false
-	aborting_crapette_mode = false
+	crapette_mode = false
 	clear_crapette_history()
+	post_crapette_history.clear()
+	aborting_crapette_mode = false
+
+	self.board = board_
 	compute_first_player()
 
 func compute_first_player() -> void:
